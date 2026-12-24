@@ -1,0 +1,34 @@
+[
+ {
+  "detail": "resolver-suspended",
+  "environment": {
+   "chainId": "31337",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+  },
+  "request": "UNAVAILABLE",
+  "status": 2,
+  "version": "2"
+ },
+ {
+  "detail": "resolver-suspended",
+  "environment": {
+   "chainId": "31337",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+  },
+  "request": "UNAVAILABLE"
+ },
+ {
+  "detail": "resolver-suspended",
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+   },
+   "localId": "map-1931"
+  },
+  "request": "UNAVAILABLE"
+ }
+]

@@ -1,0 +1,29 @@
+{
+  "name": "agent-random-walk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent Random Walk: self-initiated random walks by agents, with query-free entry and local navigation across open information environments",
+  "license": "CC0-1.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "vectors": "node scripts/map-r2-vectors.js && python3 clients/py/run_vectors.py assets/erc-9999/vectors/arw-vectors.json",
+    "interop": "hardhat compile && node scripts/interop.js",
+    "experiments": "node experiments/run.js",
+    "demos": "node demos/run.js",
+    "package": "python3 scripts/make-filing-package.py",
+    "check-hosted": "node scripts/check-hosted-environments.js",
+    "all": "npm test && npm run vectors && npm run interop && npm run experiments && npm run demos && npm run package"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.1.4",
+    "ajv": "^8.20.0",
+    "chai": "^4.5.0",
+    "ethers": "^6.18.0",
+    "hardhat": "^2.30.0",
+    "solc": "0.8.28"
+  }
+}

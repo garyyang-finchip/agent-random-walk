@@ -1,0 +1,34 @@
+[
+ {
+  "detail": "resolver-retired",
+  "environment": {
+   "chainId": "31337",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003",
+   "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc"
+  },
+  "request": "RETIRED",
+  "status": 3,
+  "version": "2"
+ },
+ {
+  "detail": "resolver-retired",
+  "environment": {
+   "chainId": "31337",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003",
+   "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc"
+  },
+  "request": "RETIRED"
+ },
+ {
+  "detail": "resolver-retired",
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc"
+   },
+   "localId": "bench"
+  },
+  "request": "RETIRED"
+ }
+]

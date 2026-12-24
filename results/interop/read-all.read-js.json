@@ -1,0 +1,3334 @@
+[
+ {
+  "request": "OK",
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+  },
+  "status": 1,
+  "version": "1",
+  "descriptorDigest": "0x90039203e5e70757322c8374ada891e66d2e74706250ba9495865b816c2cbbfe",
+  "descriptorURI": "http://127.0.0.1:43949/m1/descriptor.json"
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+  },
+  "status": 1,
+  "version": "1",
+  "name": "Lantern Market (static demonstration)",
+  "transport": {
+   "type": "https-json",
+   "version": "1",
+   "entry": "http://127.0.0.1:43949/m1/entry.json",
+   "place": "http://127.0.0.1:43949/m1/place/{localId}.json"
+  }
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+  },
+  "view": {
+   "id": "v1",
+   "selection": "showcase",
+   "coverage": "complete"
+  },
+  "pages": 1,
+  "pageError": null,
+  "complete": true,
+  "places": [
+   {
+    "env": {
+     "chainId": "31337",
+     "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+     "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    "localId": "front"
+   },
+   {
+    "env": {
+     "chainId": "31337",
+     "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+     "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    "localId": "skill-colorize"
+   },
+   {
+    "env": {
+     "chainId": "31337",
+     "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+     "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    "localId": "sample-harbor"
+   },
+   {
+    "env": {
+     "chainId": "31337",
+     "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+     "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    "localId": "sample-street"
+   }
+  ],
+  "skipped": 0
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+   },
+   "localId": "front",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "none",
+   "navigationOnly": true,
+   "body": null,
+   "summary": null,
+   "content": []
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "skill-colorize"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "skill-transcribe"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "sample-harbor"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "sample-street"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "artist-vale"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:artist-vale",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:sample-harbor",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:sample-street",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:skill-colorize",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:skill-transcribe"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+   },
+   "localId": "skill-colorize",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Skill listing: colorize black-and-white photographs. Two public samples.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Colorizes scanned black-and-white prints. Samples: a harbour print and a street print.\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "sample-harbor"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "sample-street"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "author",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "artist-vale"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "related",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "skill-transcribe"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "up",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "front"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:artist-vale",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:front",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:sample-harbor",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:sample-street",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:skill-transcribe"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+   },
+   "localId": "skill-transcribe",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Skill listing: transcribe handwritten ledgers. One public sample.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Transcribes handwritten ledger pages into rows of text.\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "sample-ledger"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "up",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "front"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:front",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:sample-ledger"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+   },
+   "localId": "sample-harbor",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Sample print: fishing boats at the east harbour. Photographer: I. Vale. No caption.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Print: fishing boats at the east harbour\nPhotographer: I. Vale\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "via",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "album-harbor"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "author",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "artist-vale"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "related",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "skill-colorize"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:album-harbor",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:artist-vale",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:skill-colorize"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+   },
+   "localId": "sample-street",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Sample print: a street of lantern shops beside a canal. Catalogued against the 1908 survey sheet.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Print: a street of lantern shops beside a canal\nCaption: Willow Bank Road, looking north\nGrid D4: Willow Bank Road\nPhotographer: I. Vale\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "via",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "map-1908"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "author",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "artist-vale"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "related",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "skill-colorize"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:artist-vale",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:skill-colorize",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:map-1908"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+   },
+   "localId": "album-harbor",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Album: harbour prints by I. Vale. Six prints, two shown here.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Album: harbour prints\nPhotographer: I. Vale\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "truncated"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": false,
+   "links": [
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "sample-harbor"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "sample-quay"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "author",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "artist-vale"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:artist-vale",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:sample-harbor",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:sample-quay"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+   },
+   "localId": "sample-quay",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Print: night market on the quay. Photographer: I. Vale.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Print: night market on the quay\nPhotographer: I. Vale\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "collection",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "album-harbor"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "author",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "artist-vale"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:album-harbor",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:artist-vale"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+   },
+   "localId": "artist-vale",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Photographer profile: I. Vale, active in the harbour district.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Photographer: I. Vale\nDistrict: harbour\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "page"
+   },
+   "pages": 2,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "https://example.org/rel/made",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "sample-harbor"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "https://example.org/rel/made",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "sample-street"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "https://example.org/rel/made",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "sample-quay"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "https://example.org/rel/made",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "sample-ledger"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:sample-harbor",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:sample-ledger",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:sample-quay",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:sample-street"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+   },
+   "localId": "sample-ledger",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Sample: one handwritten page of a harbour ledger.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Ledger page, handwritten\nPhotographer: I. Vale\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "related",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "skill-transcribe"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "via",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "shelf-harbor"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:skill-transcribe",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000002:shelf-harbor"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "NOT_FOUND",
+  "detail": "http-status",
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+   },
+   "localId": "no-such-place"
+  }
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+  },
+  "status": 1,
+  "version": "1",
+  "descriptorDigest": "0x2a176a0aae74dd9489eb0208a0de76036055dae693c19c1456ae8ee697ed61e1",
+  "descriptorURI": "http://127.0.0.1:43949/m2/descriptor.json"
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+  },
+  "status": 1,
+  "version": "1",
+  "name": "Riverside Archive (static demonstration)",
+  "transport": {
+   "type": "https-json",
+   "version": "1",
+   "entry": "http://127.0.0.1:43949/m2/entry.json",
+   "place": "http://127.0.0.1:43949/m2/place/{localId}.json"
+  }
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+  },
+  "view": {
+   "id": "v1",
+   "selection": "sample",
+   "coverage": "sample"
+  },
+  "pages": 1,
+  "pageError": null,
+  "complete": false,
+  "places": [
+   {
+    "env": {
+     "chainId": "31337",
+     "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+     "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+    },
+    "localId": "map-1931"
+   },
+   {
+    "env": {
+     "chainId": "31337",
+     "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+     "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+    },
+    "localId": "board-placenames"
+   }
+  ],
+  "skipped": 0
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+   },
+   "localId": "desk",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "none",
+   "navigationOnly": true,
+   "body": null,
+   "summary": null,
+   "content": []
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "map-1908"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "map-1931"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "board-placenames"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "reading-room"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:board-placenames",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:map-1908",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:map-1931",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:reading-room"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+   },
+   "localId": "map-1908",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Survey sheet, 1908.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Sheet: survey of 1908\nGrid C4: Lantern Row\nGrid D4: Willow Bank Road\nGrid D5: Ash Creek, open channel\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "successor-version",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "map-1931"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "related",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "sample-street"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "replies",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "board-placenames"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "up",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "desk"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:sample-street",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:board-placenames",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:desk",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:map-1931"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": [
+   {
+    "action": "post",
+    "at": {
+     "env": {
+      "chainId": "31337",
+      "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+     },
+     "localId": "board-placenames"
+    },
+    "ask": "http://127.0.0.1:43949/m2/grants?place=board-placenames"
+   }
+  ]
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+   },
+   "localId": "map-1931",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Revised survey sheet, 1931.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Sheet: revision of 1931\nGrid C4: Lantern Row\nGrid D4: Quay Road\nGrid D5: culvert\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "predecessor-version",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "map-1908"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "related",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "recording-quay"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "replies",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "board-placenames"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "up",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "desk"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:board-placenames",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:desk",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:map-1908",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000002:recording-quay"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": [
+   {
+    "action": "post",
+    "at": {
+     "env": {
+      "chainId": "31337",
+      "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+     },
+     "localId": "board-placenames"
+    },
+    "ask": "http://127.0.0.1:43949/m2/grants?place=board-placenames"
+   }
+  ]
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+   },
+   "localId": "board-placenames",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Notice board: questions about names on the survey sheets. Visitors may ask whether they may post.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Board: names on the survey sheets\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "thread-lantern-row"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "up",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "desk"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:desk",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:thread-lantern-row"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": [
+   {
+    "action": "post",
+    "at": {
+     "env": {
+      "chainId": "31337",
+      "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+     },
+     "localId": "board-placenames"
+    },
+    "ask": "http://127.0.0.1:43949/m2/grants?place=board-placenames"
+   }
+  ]
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+   },
+   "localId": "thread-lantern-row",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Thread: Lantern Row or Lantern Road? Settled: Row on every sheet.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Question: Lantern Row or Lantern Road?\nAnswer: Row, on every sheet.\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "up",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "board-placenames"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:board-placenames"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": [
+   {
+    "action": "reply",
+    "at": {
+     "env": {
+      "chainId": "31337",
+      "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+     },
+     "localId": "thread-lantern-row"
+    },
+    "ask": "http://127.0.0.1:43949/m2/grants?place=thread-lantern-row"
+   }
+  ]
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+   },
+   "localId": "report-river-1930",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Engineer's report, 1930: Ash Creek diverted into a culvert; the bank road rebuilt as a quay and renamed.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Report: river works of 1930\nGrid D5: culvert\nGrid D4: Quay Road\nNote: the bank road was rebuilt as a quay and renamed in the same works\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "related",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "map-1908"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "related",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "map-1931"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:map-1908",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:map-1931"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+   },
+   "localId": "reading-room",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "summary",
+   "navigationOnly": false,
+   "body": "admission_required",
+   "summary": "Reading room catalogue. The full catalogue is for admitted readers.",
+   "content": []
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "up",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "desk"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:desk"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "NOT_FOUND",
+  "detail": "http-status",
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+   },
+   "localId": "no-such-place"
+  }
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+  },
+  "status": 1,
+  "version": "1",
+  "descriptorDigest": "0xfa517b3be38e6cf06da01e5dcc947b3195d9eccb26d9b18efcddfbf97e6dacd8",
+  "descriptorURI": "http://127.0.0.1:43949/m3/descriptor.json"
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+  },
+  "status": 1,
+  "version": "1",
+  "name": "Tide Sound Archive (static demonstration)",
+  "transport": {
+   "type": "https-json",
+   "version": "1",
+   "entry": "http://127.0.0.1:43949/m3/entry.json",
+   "place": "http://127.0.0.1:43949/m3/place/{localId}.json"
+  }
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+  },
+  "view": {
+   "id": "v1",
+   "selection": "showcase",
+   "coverage": "complete"
+  },
+  "pages": 1,
+  "pageError": null,
+  "complete": true,
+  "places": [
+   {
+    "env": {
+     "chainId": "31337",
+     "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+     "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+    },
+    "localId": "shelf-harbor"
+   }
+  ],
+  "skipped": 0
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+   },
+   "localId": "shelf-harbor",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "none",
+   "navigationOnly": true,
+   "body": null,
+   "summary": null,
+   "content": []
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "recording-quay"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "recording-bell"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "annex"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000002:annex",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000002:recording-bell",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000002:recording-quay"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+   },
+   "localId": "recording-quay",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Field recording, 1934: winches and a night market on Quay Road.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Recording: winches and a night market\nYear: 1934\nGrid D4: Quay Road\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "related",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "map-1931"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "collection",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "shelf-harbor"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:map-1931",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000002:shelf-harbor"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+   },
+   "localId": "recording-bell",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Field recording: the harbour bell.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Recording: the harbour bell\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "NO_VISIBLE_EXITS",
+   "complete": true,
+   "links": [],
+   "destinations": [],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+   },
+   "localId": "annex",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Uncatalogued tapes.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Uncatalogued tapes\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "sample"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "UNKNOWN",
+   "complete": false,
+   "links": [],
+   "destinations": [],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "NOT_FOUND",
+  "detail": "http-status",
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+   },
+   "localId": "no-such-place"
+  }
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+  },
+  "status": 1,
+  "version": "1",
+  "descriptorDigest": "0xe5d81fc0cb7289be77015f0b70bda700d4dd7ceb5b7886a3ac2e61751a13ff5d",
+  "descriptorURI": "http://127.0.0.1:43949/m4/descriptor.json"
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+  },
+  "status": 1,
+  "version": "1",
+  "name": "Boundary Bench (static cases for client authors)",
+  "transport": {
+   "type": "https-json",
+   "version": "1",
+   "entry": "http://127.0.0.1:43949/m4/entry.json",
+   "place": "http://127.0.0.1:43949/m4/place/{localId}.json"
+  }
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+  },
+  "view": {
+   "id": "v1",
+   "selection": "showcase",
+   "coverage": "complete"
+  },
+  "pages": 1,
+  "pageError": null,
+  "complete": true,
+  "places": [
+   {
+    "env": {
+     "chainId": "31337",
+     "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+     "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+    },
+    "localId": "bench"
+   }
+  ],
+  "skipped": 0
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+   },
+   "localId": "bench",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "none",
+   "navigationOnly": true,
+   "body": null,
+   "summary": null,
+   "content": []
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "empty-complete"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "empty-sample"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "empty-truncated"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "paged"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "paged-empty"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "stale"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "summary-only"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "foreign-links"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "inactive-link"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "duplicate-links"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "to-admission"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "to-missing"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:duplicate-links",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:empty-complete",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:empty-sample",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:empty-truncated",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:foreign-links",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:inactive-link",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:paged",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:paged-empty",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:stale",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:summary-only",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:to-admission",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:to-missing"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+   },
+   "localId": "empty-complete",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "A complete list with no exits.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "A complete list with no exits.\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "NO_VISIBLE_EXITS",
+   "complete": true,
+   "links": [],
+   "destinations": [],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+   },
+   "localId": "empty-sample",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "An empty sample.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "An empty sample.\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "sample"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "UNKNOWN",
+   "complete": false,
+   "links": [],
+   "destinations": [],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+   },
+   "localId": "empty-truncated",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "An empty truncated list.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "An empty truncated list.\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "truncated"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "UNKNOWN",
+   "complete": false,
+   "links": [],
+   "destinations": [],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+   },
+   "localId": "paged",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Two pages of one view.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Two pages of one view.\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v7",
+    "coverage": "page"
+   },
+   "pages": 2,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "empty-complete"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "empty-sample"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "up",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "bench"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:bench",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:empty-complete",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:empty-sample"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+   },
+   "localId": "paged-empty",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Two empty pages of one view.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Two empty pages of one view.\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v3",
+    "coverage": "page"
+   },
+   "pages": 2,
+   "pageError": null,
+   "conclusion": "NO_VISIBLE_EXITS",
+   "complete": true,
+   "links": [],
+   "destinations": [],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+   },
+   "localId": "stale",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "The second page belongs to another view.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "The second page belongs to another view.\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "page"
+   },
+   "pages": 2,
+   "pageError": null,
+   "conclusion": "STALE_VIEW",
+   "complete": false,
+   "links": [],
+   "destinations": [],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+   },
+   "localId": "summary-only",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "summary",
+   "navigationOnly": false,
+   "body": "admission_required",
+   "summary": "A summary; the body needs admission.",
+   "content": []
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "up",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "bench"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:bench"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+   },
+   "localId": "foreign-links",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "One link starts here, one starts elsewhere.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "One link starts here, one starts elsewhere.\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "up",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "bench"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:bench"
+   ],
+   "skipped": {
+    "foreign": 1,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+   },
+   "localId": "inactive-link",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "One active link and one retracted link.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "One active link and one retracted link.\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "up",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "bench"
+     },
+     "origin": "native",
+     "state": "active"
+    },
+    {
+     "rel": "related",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "empty-complete"
+     },
+     "origin": "contributed",
+     "state": "retracted"
+    }
+   ],
+   "destinations": [
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:bench"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 1
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+   },
+   "localId": "duplicate-links",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Two relations lead to the same place.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Two relations lead to the same place.\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "up",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "bench"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "collection",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "bench"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "related",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "empty-complete"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:bench",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:empty-complete"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+   },
+   "localId": "to-admission",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Leads to a place that needs admission.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Leads to a place that needs admission.\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "related",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "closed-stack"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "up",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "bench"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:bench",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:closed-stack"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+   },
+   "localId": "to-missing",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Leads to a place that is not provided.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Leads to a place that is not provided.\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "related",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "no-such-place"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "up",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "localId": "bench"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:bench",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000003:no-such-place"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "ADMISSION_REQUIRED",
+  "detail": "response-status",
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+   },
+   "localId": "closed-stack"
+  }
+ },
+ {
+  "request": "NOT_FOUND",
+  "detail": "http-status",
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+   },
+   "localId": "no-such-place"
+  }
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000a"
+  },
+  "status": 1,
+  "version": "1",
+  "descriptorDigest": "0xf41f3fa625ff120ddca7ef456bf66371ecea23c129f4e4c32367101edb516cf8",
+  "descriptorURI": "http://127.0.0.1:43949/m1/descriptor.json"
+ },
+ {
+  "request": "INVALID_DESCRIPTION",
+  "detail": "descriptor-digest-mismatch",
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000a"
+  },
+  "status": 1,
+  "version": "1"
+ },
+ {
+  "request": "INVALID_DESCRIPTION",
+  "detail": "descriptor-digest-mismatch",
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000a"
+  }
+ },
+ {
+  "request": "INVALID_DESCRIPTION",
+  "detail": "descriptor-digest-mismatch",
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000a"
+   },
+   "localId": "front"
+  }
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000b"
+  },
+  "status": 1,
+  "version": "1",
+  "descriptorDigest": "0x90039203e5e70757322c8374ada891e66d2e74706250ba9495865b816c2cbbfe",
+  "descriptorURI": "http://127.0.0.1:43949/m1/descriptor.json"
+ },
+ {
+  "request": "INVALID_DESCRIPTION",
+  "detail": "descriptor-self-reference-mismatch",
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000b"
+  },
+  "status": 1,
+  "version": "1"
+ },
+ {
+  "request": "INVALID_DESCRIPTION",
+  "detail": "descriptor-self-reference-mismatch",
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000b"
+  }
+ },
+ {
+  "request": "INVALID_DESCRIPTION",
+  "detail": "descriptor-self-reference-mismatch",
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000b"
+   },
+   "localId": "front"
+  }
+ },
+ {
+  "request": "UNAVAILABLE",
+  "detail": "resolver-suspended",
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000c"
+  },
+  "status": 2,
+  "version": "2"
+ },
+ {
+  "request": "UNAVAILABLE",
+  "detail": "resolver-suspended",
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000c"
+  },
+  "status": 2,
+  "version": "2"
+ },
+ {
+  "request": "UNAVAILABLE",
+  "detail": "resolver-suspended",
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000c"
+  }
+ },
+ {
+  "request": "UNAVAILABLE",
+  "detail": "resolver-suspended",
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000c"
+   },
+   "localId": "front"
+  }
+ },
+ {
+  "request": "RETIRED",
+  "detail": "resolver-retired",
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000d"
+  },
+  "status": 3,
+  "version": "2"
+ },
+ {
+  "request": "RETIRED",
+  "detail": "resolver-retired",
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000d"
+  },
+  "status": 3,
+  "version": "2"
+ },
+ {
+  "request": "RETIRED",
+  "detail": "resolver-retired",
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000d"
+  }
+ },
+ {
+  "request": "RETIRED",
+  "detail": "resolver-retired",
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000d"
+   },
+   "localId": "front"
+  }
+ },
+ {
+  "request": "NOT_FOUND",
+  "detail": "resolver-unset",
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000e"
+  },
+  "status": 0,
+  "version": "0"
+ },
+ {
+  "request": "NOT_FOUND",
+  "detail": "resolver-unset",
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000e"
+  },
+  "status": 0,
+  "version": "0"
+ },
+ {
+  "request": "NOT_FOUND",
+  "detail": "resolver-unset",
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000e"
+  }
+ },
+ {
+  "request": "NOT_FOUND",
+  "detail": "resolver-unset",
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000e"
+   },
+   "localId": "front"
+  }
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000f"
+  },
+  "status": 1,
+  "version": "1",
+  "descriptorDigest": "0x90039203e5e70757322c8374ada891e66d2e74706250ba9495865b816c2cbbfe",
+  "descriptorURI": "http://127.0.0.1:43949/nowhere/descriptor.json"
+ },
+ {
+  "request": "UNAVAILABLE",
+  "detail": "descriptor-unreachable",
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000f"
+  },
+  "status": 1,
+  "version": "1"
+ },
+ {
+  "request": "UNAVAILABLE",
+  "detail": "descriptor-unreachable",
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000f"
+  }
+ },
+ {
+  "request": "UNAVAILABLE",
+  "detail": "descriptor-unreachable",
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x000000000000000000000000000000000000000000000000000000000000000f"
+   },
+   "localId": "front"
+  }
+ },
+ {
+  "request": "NOT_FOUND",
+  "detail": "resolver-unset",
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+  }
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+   },
+   "localId": "sample-street",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "full",
+   "navigationOnly": false,
+   "body": null,
+   "summary": "Sample print: a street of lantern shops beside a canal. Catalogued against the 1908 survey sheet.",
+   "content": [
+    {
+     "mediaType": "text/plain",
+     "uri": null,
+     "data": "Print: a street of lantern shops beside a canal\nCaption: Willow Bank Road, looking north\nGrid D4: Willow Bank Road\nPhotographer: I. Vale\n",
+     "digest": null
+    }
+   ]
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "via",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "map-1908"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "author",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "artist-vale"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "related",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "localId": "skill-colorize"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:artist-vale",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:skill-colorize",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:map-1908"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ },
+ {
+  "request": "NOT_FOUND",
+  "detail": "invalid-reference",
+  "place": null
+ }
+]

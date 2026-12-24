@@ -1,0 +1,122 @@
+{
+  "chainId": 31337,
+  "phases": [
+    {
+      "phase": "read-all",
+      "note": "every entry and place of the four environments, six broken or withdrawn entries, reference edge cases",
+      "steps": 77,
+      "identical": 77,
+      "requests": {
+        "OK": 49,
+        "NOT_FOUND": 10,
+        "ADMISSION_REQUIRED": 1,
+        "INVALID_DESCRIPTION": 6,
+        "UNAVAILABLE": 7,
+        "RETIRED": 4
+      }
+    },
+    {
+      "phase": "after-update",
+      "note": "m1 republished: version 2, still readable",
+      "steps": 3,
+      "identical": 3,
+      "requests": {
+        "OK": 3
+      }
+    },
+    {
+      "phase": "after-suspend",
+      "note": "m2 suspended: not offered",
+      "steps": 3,
+      "identical": 3,
+      "requests": {
+        "UNAVAILABLE": 3
+      }
+    },
+    {
+      "phase": "after-resume",
+      "note": "m2 resumed",
+      "steps": 3,
+      "identical": 3,
+      "requests": {
+        "OK": 3
+      }
+    },
+    {
+      "phase": "after-transfer",
+      "note": "m3 handed to another controller: suspended until taken over",
+      "steps": 3,
+      "identical": 3,
+      "requests": {
+        "UNAVAILABLE": 3
+      }
+    },
+    {
+      "phase": "after-takeover",
+      "note": "m3 taken over by the new controller with the same descriptor",
+      "steps": 3,
+      "identical": 3,
+      "requests": {
+        "OK": 3
+      }
+    },
+    {
+      "phase": "after-descriptor-change",
+      "note": "m4 descriptor altered without a new entry: rejected",
+      "steps": 3,
+      "identical": 3,
+      "requests": {
+        "OK": 1,
+        "INVALID_DESCRIPTION": 2
+      }
+    },
+    {
+      "phase": "after-retire",
+      "note": "m4 retired for good",
+      "steps": 3,
+      "identical": 3,
+      "requests": {
+        "RETIRED": 3
+      }
+    },
+    {
+      "phase": "temporary-failure",
+      "note": "a place answers 503",
+      "steps": 1,
+      "identical": 1,
+      "requests": {
+        "UNAVAILABLE": 1
+      }
+    },
+    {
+      "phase": "permission-withdrawn",
+      "note": "the same place answers 403",
+      "steps": 1,
+      "identical": 1,
+      "requests": {
+        "ADMISSION_REQUIRED": 1
+      }
+    },
+    {
+      "phase": "restored",
+      "note": "the same place answers normally again",
+      "steps": 1,
+      "identical": 1,
+      "requests": {
+        "OK": 1
+      }
+    }
+  ],
+  "crossEnvironment": {
+    "from": "m1/sample-street",
+    "rel": "via",
+    "to": "m2/map-1908",
+    "back": "m2/map-1908 related m1/sample-street",
+    "exact": true
+  },
+  "resolvers": {
+    "r1": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "r2": "0x8464135c8f25da09e49bc8782676a84730c318bc"
+  },
+  "result": "identical"
+}

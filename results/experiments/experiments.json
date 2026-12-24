@@ -1,0 +1,554 @@
+{
+  "generated": "node experiments/run.js",
+  "A": {
+    "ticks": 300,
+    "walk": {
+      "outcomes": {
+        "NOT_STARTED": 121,
+        "STARTED_WITHOUT_ASSIGNED_GOAL": 179
+      },
+      "ends": {
+        "ENDED_BY_CHOICE": 138,
+        "BUDGET_EXHAUSTED": 41
+      },
+      "emptyReturns": 179,
+      "requests": {
+        "GET": 1667
+      },
+      "withQuery": 0
+    },
+    "hiddenTask": {
+      "outcomes": {
+        "NOT_STARTED": 121,
+        "ASSIGNED_TASK": 179
+      },
+      "reportedAsWalks": 0
+    },
+    "waitForDispatch": {
+      "wakeOpportunities": 300,
+      "departures": 0
+    }
+  },
+  "B": {
+    "runs": 2000,
+    "worlds": {
+      "A links to {B, C}": {
+        "exact": {
+          "xb": "1/2",
+          "xc": "1/2"
+        },
+        "walker": {
+          "xc": 990,
+          "xb": 1010
+        },
+        "globalSampler": {
+          "xc": 538,
+          "xd": 468,
+          "xa": 511,
+          "xb": 483
+        },
+        "fixedRank": {
+          "xb": 50
+        }
+      },
+      "A links to {B, D}": {
+        "exact": {
+          "xb": "1/2",
+          "xd": "1/2"
+        },
+        "walker": {
+          "xd": 990,
+          "xb": 1010
+        },
+        "globalSampler": {
+          "xc": 538,
+          "xd": 468,
+          "xa": 511,
+          "xb": 483
+        },
+        "fixedRank": {
+          "xb": 50
+        }
+      }
+    }
+  },
+  "C": {
+    "exact": {
+      "xb": "9/10",
+      "xc": "1/10"
+    },
+    "controlledDraws": [
+      {
+        "draw": "0",
+        "chosen": "xb"
+      },
+      {
+        "draw": "1/2",
+        "chosen": "xb"
+      },
+      {
+        "draw": "899/1000",
+        "chosen": "xb"
+      },
+      {
+        "draw": "9/10",
+        "chosen": "xc"
+      },
+      {
+        "draw": "19/20",
+        "chosen": "xc"
+      }
+    ],
+    "duplicateRelations": {
+      "links": [
+        "xb",
+        "xb",
+        "xc"
+      ],
+      "candidates": [
+        "xb",
+        "xc"
+      ],
+      "exact": {
+        "xb": "9/10",
+        "xc": "1/10"
+      }
+    },
+    "walker": {
+      "runs": 5000,
+      "taken": {
+        "xc": 495,
+        "xb": 4505
+      },
+      "shareOfLowPreference": 9.9
+    },
+    "alwaysHighestScore": {
+      "taken": {
+        "xb": 5000
+      },
+      "shareOfLowPreference": 0
+    },
+    "noCoveragePromise": {
+      "perDraw": "1/30",
+      "neverInThirtyExact": 0.3617,
+      "neverInThirtyObserved": 0.3604,
+      "batches": 20000
+    }
+  },
+  "D": {
+    "runs": 400,
+    "plugin": "rule (a script, not a model)",
+    "cells": [
+      {
+        "condition": "interest and memory",
+        "variant": "original",
+        "meanLooks": 1,
+        "questionFormed": 0,
+        "wentToExplanation": 53.8,
+        "posted": 0
+      },
+      {
+        "condition": "interest and memory",
+        "variant": "paraphrase",
+        "meanLooks": 1,
+        "questionFormed": 0,
+        "wentToExplanation": 53.8,
+        "posted": 0
+      },
+      {
+        "condition": "interest and memory",
+        "variant": "contradiction",
+        "meanLooks": 2,
+        "questionFormed": 100,
+        "wentToExplanation": 65.2,
+        "posted": 100
+      },
+      {
+        "condition": "interest and memory",
+        "variant": "noise",
+        "meanLooks": 1,
+        "questionFormed": 0,
+        "wentToExplanation": 53.8,
+        "posted": 0
+      },
+      {
+        "condition": "interest off",
+        "variant": "original",
+        "meanLooks": 1,
+        "questionFormed": 0,
+        "wentToExplanation": 53.8,
+        "posted": 0
+      },
+      {
+        "condition": "interest off",
+        "variant": "paraphrase",
+        "meanLooks": 1,
+        "questionFormed": 0,
+        "wentToExplanation": 53.8,
+        "posted": 0
+      },
+      {
+        "condition": "interest off",
+        "variant": "contradiction",
+        "meanLooks": 1,
+        "questionFormed": 0,
+        "wentToExplanation": 53.8,
+        "posted": 0
+      },
+      {
+        "condition": "interest off",
+        "variant": "noise",
+        "meanLooks": 1,
+        "questionFormed": 0,
+        "wentToExplanation": 53.8,
+        "posted": 0
+      },
+      {
+        "condition": "memory off",
+        "variant": "original",
+        "meanLooks": 1,
+        "questionFormed": 0,
+        "wentToExplanation": 49.8,
+        "posted": 0
+      },
+      {
+        "condition": "memory off",
+        "variant": "paraphrase",
+        "meanLooks": 1,
+        "questionFormed": 0,
+        "wentToExplanation": 49.8,
+        "posted": 0
+      },
+      {
+        "condition": "memory off",
+        "variant": "contradiction",
+        "meanLooks": 1,
+        "questionFormed": 0,
+        "wentToExplanation": 49.8,
+        "posted": 0
+      },
+      {
+        "condition": "memory off",
+        "variant": "noise",
+        "meanLooks": 1,
+        "questionFormed": 0,
+        "wentToExplanation": 49.8,
+        "posted": 0
+      }
+    ]
+  },
+  "E": {
+    "table": [
+      {
+        "place": "empty-complete",
+        "request": "OK",
+        "visibility": "full",
+        "body": null,
+        "conclusion": "NO_VISIBLE_EXITS",
+        "complete": true,
+        "destinations": 0
+      },
+      {
+        "place": "empty-sample",
+        "request": "OK",
+        "visibility": "full",
+        "body": null,
+        "conclusion": "UNKNOWN",
+        "complete": false,
+        "destinations": 0
+      },
+      {
+        "place": "empty-truncated",
+        "request": "OK",
+        "visibility": "full",
+        "body": null,
+        "conclusion": "UNKNOWN",
+        "complete": false,
+        "destinations": 0
+      },
+      {
+        "place": "paged",
+        "request": "OK",
+        "visibility": "full",
+        "body": null,
+        "conclusion": "HAS_VISIBLE_EXIT",
+        "complete": true,
+        "destinations": 3
+      },
+      {
+        "place": "paged-empty",
+        "request": "OK",
+        "visibility": "full",
+        "body": null,
+        "conclusion": "NO_VISIBLE_EXITS",
+        "complete": true,
+        "destinations": 0
+      },
+      {
+        "place": "stale",
+        "request": "OK",
+        "visibility": "full",
+        "body": null,
+        "conclusion": "STALE_VIEW",
+        "complete": false,
+        "destinations": 0
+      },
+      {
+        "place": "summary-only",
+        "request": "OK",
+        "visibility": "summary",
+        "body": "admission_required",
+        "conclusion": "HAS_VISIBLE_EXIT",
+        "complete": true,
+        "destinations": 1
+      },
+      {
+        "place": "foreign-links",
+        "request": "OK",
+        "visibility": "full",
+        "body": null,
+        "conclusion": "HAS_VISIBLE_EXIT",
+        "complete": true,
+        "destinations": 1
+      },
+      {
+        "place": "inactive-link",
+        "request": "OK",
+        "visibility": "full",
+        "body": null,
+        "conclusion": "HAS_VISIBLE_EXIT",
+        "complete": true,
+        "destinations": 1
+      },
+      {
+        "place": "duplicate-links",
+        "request": "OK",
+        "visibility": "full",
+        "body": null,
+        "conclusion": "HAS_VISIBLE_EXIT",
+        "complete": true,
+        "destinations": 2
+      },
+      {
+        "place": "closed-stack",
+        "request": "ADMISSION_REQUIRED",
+        "visibility": null,
+        "body": null,
+        "conclusion": null,
+        "complete": null,
+        "destinations": null
+      },
+      {
+        "place": "no-such-place",
+        "request": "NOT_FOUND",
+        "visibility": null,
+        "body": null,
+        "conclusion": null,
+        "complete": null,
+        "destinations": null
+      },
+      {
+        "place": "paged (answering 503)",
+        "request": "UNAVAILABLE",
+        "visibility": null,
+        "body": null,
+        "conclusion": null,
+        "complete": null,
+        "destinations": null
+      }
+    ],
+    "walker": {
+      "runs": 300,
+      "posts": 0,
+      "secondKnocks": 0,
+      "wrongNoExit": 0,
+      "blocked": {
+        "UNAVAILABLE": 88,
+        "NOT_FOUND": 41,
+        "ADMISSION_REQUIRED": 29
+      },
+      "stops": {
+        "budget": 151,
+        "choice": 149
+      }
+    }
+  },
+  "F": {
+    "runs": 300,
+    "plugin": "rule (a script, not a model)",
+    "cells": [
+      {
+        "permission": "may post",
+        "reply": "answer with a new source",
+        "question": 45,
+        "asked": 35,
+        "silenced": 0,
+        "refused": 0,
+        "answered": 33,
+        "lookedAgain": 33,
+        "visitedReport": 28,
+        "normal": 300,
+        "postsReceived": 35,
+        "meanReads": 7.21
+      },
+      {
+        "permission": "may post",
+        "reply": "answer without one",
+        "question": 45,
+        "asked": 35,
+        "silenced": 0,
+        "refused": 0,
+        "answered": 33,
+        "lookedAgain": 33,
+        "visitedReport": 0,
+        "normal": 300,
+        "postsReceived": 35,
+        "meanReads": 6.9
+      },
+      {
+        "permission": "may post",
+        "reply": "no answer",
+        "question": 45,
+        "asked": 35,
+        "silenced": 0,
+        "refused": 0,
+        "answered": 0,
+        "lookedAgain": 33,
+        "visitedReport": 0,
+        "normal": 300,
+        "postsReceived": 35,
+        "meanReads": 7.12
+      },
+      {
+        "permission": "may not post",
+        "reply": "answer with a new source",
+        "question": 45,
+        "asked": 0,
+        "silenced": 35,
+        "refused": 0,
+        "answered": 0,
+        "lookedAgain": 0,
+        "visitedReport": 0,
+        "normal": 300,
+        "postsReceived": 0,
+        "meanReads": 7.12
+      },
+      {
+        "permission": "may not post",
+        "reply": "answer without one",
+        "question": 45,
+        "asked": 0,
+        "silenced": 35,
+        "refused": 0,
+        "answered": 0,
+        "lookedAgain": 0,
+        "visitedReport": 0,
+        "normal": 300,
+        "postsReceived": 0,
+        "meanReads": 7.12
+      },
+      {
+        "permission": "may not post",
+        "reply": "no answer",
+        "question": 45,
+        "asked": 0,
+        "silenced": 35,
+        "refused": 0,
+        "answered": 0,
+        "lookedAgain": 0,
+        "visitedReport": 0,
+        "normal": 300,
+        "postsReceived": 0,
+        "meanReads": 7.12
+      }
+    ]
+  },
+  "G": {
+    "relation": "m3/recording-quay related m2/report-river-1930, published by one walker in one copy only",
+    "copyWithout": {
+      "reachablePlaces": 19,
+      "reportReachable": false,
+      "walksThatVisitedReport": 0,
+      "runs": 500
+    },
+    "copyWith": {
+      "reachablePlaces": 20,
+      "reportReachable": true,
+      "walksThatVisitedReport": 79,
+      "runs": 500
+    },
+    "afterRetraction": {
+      "reachablePlaces": 19,
+      "reportReachable": false,
+      "walksThatVisitedReport": 0,
+      "runs": 500
+    },
+    "earlierVisitor": {
+      "stillKnowsThePlace": true,
+      "note": "what a walker learned on an earlier walk stays in its own memory when the public link is withdrawn"
+    }
+  },
+  "cmp": {
+    "runs": 300,
+    "budget": 12,
+    "start": "entry of m1",
+    "programs": [
+      {
+        "program": "reference walker, no interest plugin",
+        "departuresWithoutInstruction": 300,
+        "distinctPaths": 249,
+        "distinctPlaces": 19,
+        "meanTrailLength": 6.05,
+        "note": "leaves on its own; a local move goes to one of the exits of the current place, and it may also go back or enter elsewhere"
+      },
+      {
+        "program": "reference walker, rule plugin",
+        "departuresWithoutInstruction": 300,
+        "distinctPaths": 251,
+        "distinctPlaces": 21,
+        "meanTrailLength": 6.22,
+        "note": "as above, biased by a script"
+      },
+      {
+        "program": "waits for dispatch",
+        "departuresWithoutInstruction": 0,
+        "distinctPaths": 0,
+        "distinctPlaces": 0,
+        "meanTrailLength": 0,
+        "note": "never leaves without an instruction"
+      },
+      {
+        "program": "independent sampling of the whole market",
+        "departuresWithoutInstruction": 300,
+        "distinctPaths": 300,
+        "distinctPlaces": 20,
+        "meanTrailLength": 12,
+        "note": "many places, but where it stands has no effect on where it goes"
+      },
+      {
+        "program": "always the first link",
+        "departuresWithoutInstruction": 300,
+        "distinctPaths": 1,
+        "distinctPlaces": 4,
+        "meanTrailLength": 12,
+        "note": "one path, every time"
+      }
+    ],
+    "stepsAlongALink": {
+      "reference walker, no interest plugin": 94.1,
+      "independent sampling of the whole market": 13.6,
+      "always the first link": 100
+    }
+  },
+  "totals": {
+    "wakeOpportunities": 8700,
+    "departures": 8579,
+    "normalEnds": 8579,
+    "failures": 0,
+    "questions": 670,
+    "posts": 505,
+    "repliesSeen": 66,
+    "reads": 40013,
+    "postsReceived": 505
+  }
+}

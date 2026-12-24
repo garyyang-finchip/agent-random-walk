@@ -1,0 +1,118 @@
+[
+ {
+  "detail": null,
+  "exits": {
+   "complete": true,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:board-placenames",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:desk",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000002:map-1908",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000002:recording-quay"
+   ],
+   "links": [
+    {
+     "origin": null,
+     "rel": "predecessor-version",
+     "state": "active",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+      },
+      "localId": "map-1908"
+     }
+    },
+    {
+     "origin": null,
+     "rel": "related",
+     "state": "active",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc"
+      },
+      "localId": "recording-quay"
+     }
+    },
+    {
+     "origin": null,
+     "rel": "replies",
+     "state": "active",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+      },
+      "localId": "board-placenames"
+     }
+    },
+    {
+     "origin": null,
+     "rel": "up",
+     "state": "active",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+      },
+      "localId": "desk"
+     }
+    }
+   ],
+   "pageError": null,
+   "pages": 1,
+   "skipped": {
+    "foreign": 0,
+    "inactive": 0,
+    "invalid": 0
+   },
+   "view": {
+    "coverage": "complete",
+    "id": "v1"
+   }
+  },
+  "interaction": [
+   {
+    "action": "post",
+    "ask": "http://127.0.0.1:43949/m2/grants?place=board-placenames",
+    "at": {
+     "env": {
+      "chainId": "31337",
+      "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+     },
+     "localId": "board-placenames"
+    }
+   }
+  ],
+  "observation": {
+   "body": null,
+   "content": [
+    {
+     "data": "Sheet: revision of 1931\nGrid C4: Lantern Row\nGrid D4: Quay Road\nGrid D5: culvert\n",
+     "digest": null,
+     "mediaType": "text/plain",
+     "uri": null
+    }
+   ],
+   "navigationOnly": false,
+   "summary": "Revised survey sheet, 1931.",
+   "visibility": "full"
+  },
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+   },
+   "localId": "map-1931",
+   "version": "1"
+  },
+  "request": "OK"
+ }
+]

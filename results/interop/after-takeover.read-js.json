@@ -1,0 +1,125 @@
+[
+ {
+  "request": "OK",
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+  },
+  "status": 1,
+  "version": "3",
+  "descriptorDigest": "0xfa517b3be38e6cf06da01e5dcc947b3195d9eccb26d9b18efcddfbf97e6dacd8",
+  "descriptorURI": "http://127.0.0.1:43949/m3/descriptor.json"
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+  },
+  "view": {
+   "id": "v1",
+   "selection": "showcase",
+   "coverage": "complete"
+  },
+  "pages": 1,
+  "pageError": null,
+  "complete": true,
+  "places": [
+   {
+    "env": {
+     "chainId": "31337",
+     "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+     "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+    },
+    "localId": "shelf-harbor"
+   }
+  ],
+  "skipped": 0
+ },
+ {
+  "request": "OK",
+  "detail": null,
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+   },
+   "localId": "shelf-harbor",
+   "version": "1"
+  },
+  "observation": {
+   "visibility": "none",
+   "navigationOnly": true,
+   "body": null,
+   "summary": null,
+   "content": []
+  },
+  "exits": {
+   "view": {
+    "id": "v1",
+    "coverage": "complete"
+   },
+   "pages": 1,
+   "pageError": null,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "complete": true,
+   "links": [
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "recording-quay"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "recording-bell"
+     },
+     "origin": null,
+     "state": "active"
+    },
+    {
+     "rel": "item",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "localId": "annex"
+     },
+     "origin": null,
+     "state": "active"
+    }
+   ],
+   "destinations": [
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000002:annex",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000002:recording-bell",
+    "31337:0x8464135c8f25da09e49bc8782676a84730c318bc:0x0000000000000000000000000000000000000000000000000000000000000002:recording-quay"
+   ],
+   "skipped": {
+    "foreign": 0,
+    "invalid": 0,
+    "inactive": 0
+   }
+  },
+  "interaction": []
+ }
+]

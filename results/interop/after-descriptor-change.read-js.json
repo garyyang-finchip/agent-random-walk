@@ -1,0 +1,36 @@
+[
+ {
+  "request": "OK",
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+  },
+  "status": 1,
+  "version": "1",
+  "descriptorDigest": "0xe5d81fc0cb7289be77015f0b70bda700d4dd7ceb5b7886a3ac2e61751a13ff5d",
+  "descriptorURI": "http://127.0.0.1:43949/m4/descriptor.json"
+ },
+ {
+  "request": "INVALID_DESCRIPTION",
+  "detail": "descriptor-digest-mismatch",
+  "environment": {
+   "chainId": "31337",
+   "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+  }
+ },
+ {
+  "request": "INVALID_DESCRIPTION",
+  "detail": "descriptor-digest-mismatch",
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+   },
+   "localId": "bench"
+  }
+ }
+]

@@ -1,0 +1,177 @@
+[
+ {
+  "descriptorDigest": "0x90039203e5e70757322c8374ada891e66d2e74706250ba9495865b816c2cbbfe",
+  "descriptorURI": "http://127.0.0.1:43949/m1/descriptor.json",
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+  },
+  "request": "OK",
+  "status": 1,
+  "version": "2"
+ },
+ {
+  "complete": true,
+  "detail": null,
+  "environment": {
+   "chainId": "31337",
+   "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+   "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+  },
+  "pageError": null,
+  "pages": 1,
+  "places": [
+   {
+    "env": {
+     "chainId": "31337",
+     "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+    },
+    "localId": "front"
+   },
+   {
+    "env": {
+     "chainId": "31337",
+     "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+    },
+    "localId": "skill-colorize"
+   },
+   {
+    "env": {
+     "chainId": "31337",
+     "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+    },
+    "localId": "sample-harbor"
+   },
+   {
+    "env": {
+     "chainId": "31337",
+     "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+    },
+    "localId": "sample-street"
+   }
+  ],
+  "request": "OK",
+  "skipped": 0,
+  "view": {
+   "coverage": "complete",
+   "id": "v1",
+   "selection": "showcase"
+  }
+ },
+ {
+  "detail": null,
+  "exits": {
+   "complete": true,
+   "conclusion": "HAS_VISIBLE_EXIT",
+   "destinations": [
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:artist-vale",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:sample-harbor",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:sample-street",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:skill-colorize",
+    "31337:0x5fbdb2315678afecb367f032d93f642f64180aa3:0x0000000000000000000000000000000000000000000000000000000000000001:skill-transcribe"
+   ],
+   "links": [
+    {
+     "origin": null,
+     "rel": "item",
+     "state": "active",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+      },
+      "localId": "skill-colorize"
+     }
+    },
+    {
+     "origin": null,
+     "rel": "item",
+     "state": "active",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+      },
+      "localId": "skill-transcribe"
+     }
+    },
+    {
+     "origin": null,
+     "rel": "item",
+     "state": "active",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+      },
+      "localId": "sample-harbor"
+     }
+    },
+    {
+     "origin": null,
+     "rel": "item",
+     "state": "active",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+      },
+      "localId": "sample-street"
+     }
+    },
+    {
+     "origin": null,
+     "rel": "item",
+     "state": "active",
+     "to": {
+      "env": {
+       "chainId": "31337",
+       "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+       "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+      },
+      "localId": "artist-vale"
+     }
+    }
+   ],
+   "pageError": null,
+   "pages": 1,
+   "skipped": {
+    "foreign": 0,
+    "inactive": 0,
+    "invalid": 0
+   },
+   "view": {
+    "coverage": "complete",
+    "id": "v1"
+   }
+  },
+  "interaction": [],
+  "observation": {
+   "body": null,
+   "content": [],
+   "navigationOnly": true,
+   "summary": null,
+   "visibility": "none"
+  },
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+   },
+   "localId": "front",
+   "version": "1"
+  },
+  "request": "OK"
+ }
+]

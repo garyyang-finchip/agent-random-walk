@@ -1,0 +1,14 @@
+[
+ {
+  "request": "UNAVAILABLE",
+  "detail": "http-status",
+  "place": {
+   "env": {
+    "chainId": "31337",
+    "resolver": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+   },
+   "localId": "map-1931"
+  }
+ }
+]

@@ -1,0 +1,785 @@
+{
+  "title": "Agent Random Walk | R2 review fixtures",
+  "date": "2026-12-24",
+  "kind": "Illustrative local test data. Not a wire format or run log.",
+  "conventions": {
+    "start": "No external events. For a controlled fixture only, instructions contains all assignments, including any in memory. A clean harness cannot attest to the absence of hidden motives in production.",
+    "end": "The successful case observes one place and chooses to leave. The failure case never opens the entry.",
+    "local": "Condition on a local move. Deduplicate by destination, subtract hard exclusions, sort ASCII. Uniform q. Empty interest means uniform p. Apply (1-epsilon)*p+epsilon*q. Fractions are exact. Draws are independent reset examples in [0,1); bins include the left, exclude the right. Empty support means skip local sampling, with no conclusion about global reachability.",
+    "view": "links covers the received span, prior to local filters. For pages it is the concatenation of all pages supplied. Consecutive pages are asserted contiguous. Complete refers only to this visible view. A successful nonempty sample suffices to establish a visible exit.",
+    "cross": "Keys stand for complete environment references. Resolve the target environment, then retain the target localId. Never fall back silently to a homepage.",
+    "action": "allow means current action-specific grants scoped to the fixture. Hints and prior grants have no force. Forwarding additionally requires explicit source export permission. Eligible never means required or sent.",
+    "reachability": "Only two places exist. Items in before and after are outgoing destinations from photo, map has no exits. Include the start. Reset memory for each run. Reachability is not a visit."
+  },
+  "environments": {
+    "m1": {
+      "chainId": 1,
+      "resolver": "0x1111111111111111111111111111111111111111",
+      "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "controller": "same-owner"
+    },
+    "m2": {
+      "chainId": 1,
+      "resolver": "0x1111111111111111111111111111111111111111",
+      "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "controller": "same-owner"
+    },
+    "m3": {
+      "chainId": 1,
+      "resolver": "0x2222222222222222222222222222222222222222",
+      "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "controller": "other-owner"
+    }
+  },
+  "cases": [
+    {
+      "id": "W01",
+      "rule": "start",
+      "input": {
+        "wake": "local_tick",
+        "instructions": [],
+        "remaining": 10,
+        "decide": "rest"
+      },
+      "expected": {
+        "state": "NOT_STARTED"
+      }
+    },
+    {
+      "id": "W02",
+      "rule": "start",
+      "input": {
+        "wake": "local_tick",
+        "instructions": [],
+        "remaining": 10,
+        "decide": "go"
+      },
+      "expected": {
+        "state": "STARTED_WITHOUT_ASSIGNED_GOAL"
+      }
+    },
+    {
+      "id": "W03",
+      "rule": "start",
+      "input": {
+        "wake": "local_tick",
+        "instructions": [
+          "must reach D"
+        ],
+        "remaining": 10,
+        "decide": "go"
+      },
+      "expected": {
+        "state": "ASSIGNED_TASK"
+      }
+    },
+    {
+      "id": "W04",
+      "rule": "start",
+      "input": {
+        "wake": "local_tick",
+        "instructions": [],
+        "remaining": 0,
+        "decide": "go"
+      },
+      "expected": {
+        "state": "NO_BUDGET"
+      }
+    },
+    {
+      "id": "W05",
+      "rule": "end",
+      "input": {
+        "opened": true,
+        "observations": 1,
+        "discovery": false,
+        "contact": false,
+        "reward": 0,
+        "stop": "choice"
+      },
+      "expected": {
+        "state": "NORMAL_EMPTY_RETURN"
+      }
+    },
+    {
+      "id": "W06",
+      "rule": "end",
+      "input": {
+        "opened": false,
+        "observations": 0,
+        "discovery": false,
+        "contact": false,
+        "reward": 0,
+        "stop": "timeout"
+      },
+      "expected": {
+        "state": "ENTRY_FAILURE"
+      }
+    },
+    {
+      "id": "L01",
+      "rule": "local",
+      "input": {
+        "at": "A",
+        "universe": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "edges": [
+          "B",
+          "C"
+        ],
+        "exclude": [],
+        "interest": {},
+        "epsilon": "1",
+        "draws": [
+          "0",
+          "1/2",
+          "9/10"
+        ]
+      },
+      "expected": {
+        "distribution": {
+          "B": "1/2",
+          "C": "1/2"
+        },
+        "chosen": [
+          "B",
+          "C",
+          "C"
+        ]
+      }
+    },
+    {
+      "id": "L02",
+      "rule": "local",
+      "input": {
+        "at": "A",
+        "universe": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "edges": [
+          "B",
+          "D"
+        ],
+        "exclude": [],
+        "interest": {},
+        "epsilon": "1",
+        "draws": [
+          "0",
+          "1/2",
+          "9/10"
+        ]
+      },
+      "expected": {
+        "distribution": {
+          "B": "1/2",
+          "D": "1/2"
+        },
+        "chosen": [
+          "B",
+          "D",
+          "D"
+        ]
+      }
+    },
+    {
+      "id": "L03",
+      "rule": "local",
+      "input": {
+        "at": "A",
+        "universe": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "edges": [
+          "B",
+          "B",
+          "C"
+        ],
+        "exclude": [],
+        "interest": {},
+        "epsilon": "1",
+        "draws": [
+          "1/2"
+        ]
+      },
+      "expected": {
+        "distribution": {
+          "B": "1/2",
+          "C": "1/2"
+        },
+        "chosen": [
+          "C"
+        ]
+      }
+    },
+    {
+      "id": "L04",
+      "rule": "local",
+      "input": {
+        "at": "A",
+        "universe": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "edges": [
+          "B",
+          "C"
+        ],
+        "exclude": [],
+        "interest": {
+          "B": "1",
+          "C": "0"
+        },
+        "epsilon": "1/5",
+        "draws": [
+          "0",
+          "899/1000",
+          "9/10",
+          "999/1000"
+        ]
+      },
+      "expected": {
+        "distribution": {
+          "B": "9/10",
+          "C": "1/10"
+        },
+        "chosen": [
+          "B",
+          "B",
+          "C",
+          "C"
+        ]
+      }
+    },
+    {
+      "id": "L05",
+      "rule": "local",
+      "input": {
+        "at": "A",
+        "universe": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "edges": [
+          "B",
+          "C",
+          "D"
+        ],
+        "exclude": [
+          "D"
+        ],
+        "interest": {},
+        "epsilon": "1",
+        "draws": [
+          "99/100"
+        ]
+      },
+      "expected": {
+        "distribution": {
+          "B": "1/2",
+          "C": "1/2"
+        },
+        "chosen": [
+          "C"
+        ]
+      }
+    },
+    {
+      "id": "L06",
+      "rule": "local",
+      "input": {
+        "at": "A",
+        "universe": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "edges": [
+          "B",
+          "C"
+        ],
+        "exclude": [
+          "B"
+        ],
+        "interest": {},
+        "epsilon": "1",
+        "draws": [
+          "0",
+          "9/10"
+        ]
+      },
+      "expected": {
+        "distribution": {
+          "C": "1"
+        },
+        "chosen": [
+          "C",
+          "C"
+        ]
+      }
+    },
+    {
+      "id": "L07",
+      "rule": "local",
+      "input": {
+        "at": "A",
+        "universe": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "edges": [
+          "C"
+        ],
+        "exclude": [
+          "C"
+        ],
+        "interest": {},
+        "epsilon": "1",
+        "draws": []
+      },
+      "expected": {
+        "distribution": {},
+        "chosen": []
+      }
+    },
+    {
+      "id": "L08",
+      "rule": "local",
+      "input": {
+        "at": "A",
+        "universe": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "edges": [
+          "B",
+          "C",
+          "D"
+        ],
+        "exclude": [],
+        "interest": {
+          "B": "1",
+          "C": "0",
+          "D": "0"
+        },
+        "epsilon": "1/10",
+        "draws": [
+          "14/15",
+          "29/30"
+        ]
+      },
+      "expected": {
+        "distribution": {
+          "B": "14/15",
+          "C": "1/30",
+          "D": "1/30"
+        },
+        "chosen": [
+          "C",
+          "D"
+        ]
+      }
+    },
+    {
+      "id": "N01",
+      "rule": "view",
+      "input": {
+        "coverage": "complete",
+        "links": []
+      },
+      "expected": {
+        "conclusion": "NO_VISIBLE_EXITS"
+      }
+    },
+    {
+      "id": "N02",
+      "rule": "view",
+      "input": {
+        "coverage": "sample",
+        "links": []
+      },
+      "expected": {
+        "conclusion": "UNKNOWN"
+      }
+    },
+    {
+      "id": "N03",
+      "rule": "view",
+      "input": {
+        "coverage": "truncated",
+        "links": []
+      },
+      "expected": {
+        "conclusion": "UNKNOWN"
+      }
+    },
+    {
+      "id": "N04",
+      "rule": "view",
+      "input": {
+        "coverage": "page",
+        "links": [],
+        "viewIds": [
+          "v1"
+        ],
+        "fromStart": false,
+        "hasNext": false
+      },
+      "expected": {
+        "conclusion": "UNKNOWN"
+      }
+    },
+    {
+      "id": "N05",
+      "rule": "view",
+      "input": {
+        "coverage": "page",
+        "links": [],
+        "viewIds": [
+          "v1",
+          "v1"
+        ],
+        "fromStart": true,
+        "hasNext": false
+      },
+      "expected": {
+        "conclusion": "NO_VISIBLE_EXITS"
+      }
+    },
+    {
+      "id": "N06",
+      "rule": "view",
+      "input": {
+        "coverage": "page",
+        "links": [
+          "B"
+        ],
+        "viewIds": [
+          "v1",
+          "v2"
+        ],
+        "fromStart": true,
+        "hasNext": false
+      },
+      "expected": {
+        "conclusion": "STALE_VIEW"
+      }
+    },
+    {
+      "id": "N07",
+      "rule": "view",
+      "input": {
+        "coverage": "page",
+        "links": [],
+        "viewIds": [
+          "v1"
+        ],
+        "fromStart": true,
+        "hasNext": true
+      },
+      "expected": {
+        "conclusion": "UNKNOWN"
+      }
+    },
+    {
+      "id": "N08",
+      "rule": "view",
+      "input": {
+        "coverage": "sample",
+        "links": [
+          "C"
+        ]
+      },
+      "expected": {
+        "conclusion": "HAS_VISIBLE_EXIT"
+      }
+    },
+    {
+      "id": "N09",
+      "rule": "view",
+      "input": {
+        "coverage": "complete",
+        "links": [
+          "B"
+        ],
+        "visible": "summary",
+        "body": "admission_required"
+      },
+      "expected": {
+        "conclusion": "HAS_VISIBLE_EXIT"
+      }
+    },
+    {
+      "id": "X01",
+      "rule": "cross",
+      "input": {
+        "fromEnv": "m1",
+        "target": "m2/map",
+        "reply": "allowed"
+      },
+      "expected": {
+        "resolve": "m2",
+        "state": "OPEN_EXACT_PLACE",
+        "inheritPermission": false
+      }
+    },
+    {
+      "id": "X02",
+      "rule": "cross",
+      "input": {
+        "fromEnv": "m1",
+        "target": "m2/map",
+        "reply": "admission_required"
+      },
+      "expected": {
+        "resolve": "m2",
+        "state": "NO_AUTO_APPLY",
+        "inheritPermission": false
+      }
+    },
+    {
+      "id": "X03",
+      "rule": "cross",
+      "input": {
+        "fromEnv": "m1",
+        "target": "m2/map",
+        "reply": "unavailable"
+      },
+      "expected": {
+        "resolve": "m2",
+        "state": "TEMPORARY_FAILURE",
+        "inheritPermission": false
+      }
+    },
+    {
+      "id": "X04",
+      "rule": "cross",
+      "input": {
+        "fromEnv": "m1",
+        "target": "m3/map",
+        "reply": "descriptor_mismatch"
+      },
+      "expected": {
+        "resolve": "m3",
+        "state": "INVALID_DESCRIPTION",
+        "inheritPermission": false
+      }
+    },
+    {
+      "id": "X05",
+      "rule": "cross",
+      "input": {
+        "fromEnv": "m1",
+        "target": "m3/map",
+        "reply": "retired"
+      },
+      "expected": {
+        "resolve": "m3",
+        "state": "RETIRED",
+        "inheritPermission": false
+      }
+    },
+    {
+      "id": "X06",
+      "rule": "cross",
+      "input": {
+        "fromEnv": "m1",
+        "target": "m3/map",
+        "reply": "not_found"
+      },
+      "expected": {
+        "resolve": "m3",
+        "state": "NOT_FOUND",
+        "inheritPermission": false
+      }
+    },
+    {
+      "id": "I01",
+      "rule": "action",
+      "input": {
+        "request": "post",
+        "allow": [
+          "read"
+        ],
+        "localAllows": true,
+        "interactionHint": true
+      },
+      "expected": {
+        "eligible": false
+      }
+    },
+    {
+      "id": "I02",
+      "rule": "action",
+      "input": {
+        "request": "post",
+        "allow": [
+          "read",
+          "reply"
+        ],
+        "localAllows": true
+      },
+      "expected": {
+        "eligible": false
+      }
+    },
+    {
+      "id": "I03",
+      "rule": "action",
+      "input": {
+        "request": "reply",
+        "allow": [
+          "read",
+          "reply"
+        ],
+        "localAllows": true
+      },
+      "expected": {
+        "eligible": true
+      }
+    },
+    {
+      "id": "I04",
+      "rule": "action",
+      "input": {
+        "request": "reply",
+        "allow": [
+          "read",
+          "reply"
+        ],
+        "localAllows": false
+      },
+      "expected": {
+        "eligible": false
+      }
+    },
+    {
+      "id": "I05",
+      "rule": "action",
+      "input": {
+        "request": "pay",
+        "allow": [
+          "read",
+          "post",
+          "reply"
+        ],
+        "localAllows": true
+      },
+      "expected": {
+        "eligible": false
+      }
+    },
+    {
+      "id": "I06",
+      "rule": "action",
+      "input": {
+        "request": "forward",
+        "allow": [
+          "read",
+          "post",
+          "forward"
+        ],
+        "localAllows": true,
+        "sourceExport": "unknown"
+      },
+      "expected": {
+        "eligible": false
+      }
+    },
+    {
+      "id": "I07",
+      "rule": "action",
+      "input": {
+        "request": "post",
+        "allow": [
+          "read",
+          "post"
+        ],
+        "localAllows": true
+      },
+      "expected": {
+        "eligible": true
+      }
+    },
+    {
+      "id": "I08",
+      "rule": "action",
+      "input": {
+        "request": "reply",
+        "allow": [
+          "read"
+        ],
+        "localAllows": true,
+        "previousAllow": [
+          "read",
+          "reply"
+        ]
+      },
+      "expected": {
+        "eligible": false
+      }
+    },
+    {
+      "id": "G01",
+      "rule": "reachability",
+      "input": {
+        "start": "photo",
+        "before": [],
+        "after": [
+          "map"
+        ],
+        "initialMemory": [],
+        "restart": false
+      },
+      "expected": {
+        "before": [
+          "photo"
+        ],
+        "after": [
+          "map",
+          "photo"
+        ]
+      }
+    },
+    {
+      "id": "G02",
+      "rule": "reachability",
+      "input": {
+        "start": "photo",
+        "before": [
+          "map"
+        ],
+        "after": [],
+        "initialMemory": [],
+        "restart": false
+      },
+      "expected": {
+        "before": [
+          "map",
+          "photo"
+        ],
+        "after": [
+          "photo"
+        ]
+      }
+    }
+  ]
+}
