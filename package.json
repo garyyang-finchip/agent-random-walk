@@ -1,6 +1,6 @@
 {
   "name": "agent-random-walk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Agent Random Walk: self-initiated random walks by agents, with query-free entry and local navigation across open information environments",
   "license": "CC0-1.0",

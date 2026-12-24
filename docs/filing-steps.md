@@ -26,15 +26,21 @@ It fetches all 47 files under `environments/`, compares them byte for byte, and 
 
 Post [`magicians-post.md`](magicians-post.md) in the ERCs category of Ethereum Magicians. The thread URL becomes `discussions-to`.
 
+Posted on 2026-12-24:
+
+```
+https://ethereum-magicians.org/t/draft-erc-agent-random-walk-self-initiated-random-walks-by-agents-with-query-free-entry-and-local-navigation-across-open-information-environments/30945
+```
+
 ## 3. Put the thread URL into the ERC file
 
-Line 6 of `ERCS/erc-9999.md` reads
+Line 6 of `ERCS/erc-9999.md` carries the thread URL, in the repository and on the fork branch:
 
 ```
-discussions-to: https://ethereum-magicians.org/t/PLACEHOLDER
+discussions-to: https://ethereum-magicians.org/t/draft-erc-agent-random-walk-self-initiated-random-walks-by-agents-with-query-free-entry-and-local-navigation-across-open-information-environments/30945
 ```
 
-Replace the URL with the thread URL, in the repository and in the filing package. The placeholder fails the EIP linter on purpose, so that a pull request cannot go green without the real URL.
+The EIP linter accepts only a URL of the form `https://ethereum-magicians.org/t/<slug>/<number>`. Until version 0.1.0 the line held a placeholder that failed the linter on purpose, so that a pull request could not go green without the real URL.
 
 ## 4. Branch
 

@@ -11,7 +11,12 @@ Agent Random Walk (ARW) is a draft ERC with two sides.
 
 Either side can be implemented alone. Only the entry of an environment is onchain. A walker needs no account, no registration and no transaction, and publishes nothing about its walks.
 
-**Status.** Draft, version 0.1.0. No ERC number has been assigned; `9999` is a placeholder. The specification is [`ERCS/erc-9999.md`](ERCS/erc-9999.md).
+**Status.** Draft, version 0.1.1. No ERC number has been assigned; `9999` is a placeholder.
+
+- **Specification:** [`ERCS/erc-9999.md`](ERCS/erc-9999.md)
+- **Discussion:** [Ethereum Magicians thread](https://ethereum-magicians.org/t/draft-erc-agent-random-walk-self-initiated-random-walks-by-agents-with-query-free-entry-and-local-navigation-across-open-information-environments/30945)
+- **Filing:** fork branch `add-erc-agent-random-walk` of `ethereum/ERCs`; pull request to follow
+- **Requires:** ERC-165
 
 ## The requirements in short
 
