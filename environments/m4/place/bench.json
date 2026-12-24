@@ -1,0 +1,97 @@
+{
+  "arw": "1",
+  "status": "OK",
+  "environment": {
+    "chainId": "11155111",
+    "resolver": "0x26300ccbe0ad0c2737665013d4241f5956e538ce",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+  },
+  "place": {
+    "localId": "bench",
+    "version": "1"
+  },
+  "observation": {
+    "visibility": "none",
+    "navigationOnly": true
+  },
+  "exits": {
+    "view": {
+      "id": "v1",
+      "coverage": "complete"
+    },
+    "links": [
+      {
+        "rel": "item",
+        "to": {
+          "localId": "empty-complete"
+        }
+      },
+      {
+        "rel": "item",
+        "to": {
+          "localId": "empty-sample"
+        }
+      },
+      {
+        "rel": "item",
+        "to": {
+          "localId": "empty-truncated"
+        }
+      },
+      {
+        "rel": "item",
+        "to": {
+          "localId": "paged"
+        }
+      },
+      {
+        "rel": "item",
+        "to": {
+          "localId": "paged-empty"
+        }
+      },
+      {
+        "rel": "item",
+        "to": {
+          "localId": "stale"
+        }
+      },
+      {
+        "rel": "item",
+        "to": {
+          "localId": "summary-only"
+        }
+      },
+      {
+        "rel": "item",
+        "to": {
+          "localId": "foreign-links"
+        }
+      },
+      {
+        "rel": "item",
+        "to": {
+          "localId": "inactive-link"
+        }
+      },
+      {
+        "rel": "item",
+        "to": {
+          "localId": "duplicate-links"
+        }
+      },
+      {
+        "rel": "item",
+        "to": {
+          "localId": "to-admission"
+        }
+      },
+      {
+        "rel": "item",
+        "to": {
+          "localId": "to-missing"
+        }
+      }
+    ]
+  }
+}

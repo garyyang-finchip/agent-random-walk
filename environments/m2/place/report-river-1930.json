@@ -1,0 +1,43 @@
+{
+  "arw": "1",
+  "status": "OK",
+  "environment": {
+    "chainId": "11155111",
+    "resolver": "0x13447f88014eca31b80bcee9eb55ae9baa723f40",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+  },
+  "place": {
+    "localId": "report-river-1930",
+    "version": "1"
+  },
+  "observation": {
+    "visibility": "full",
+    "summary": "Engineer's report, 1930: Ash Creek diverted into a culvert; the bank road rebuilt as a quay and renamed.",
+    "content": [
+      {
+        "mediaType": "text/plain",
+        "data": "Report: river works of 1930\nGrid D5: culvert\nGrid D4: Quay Road\nNote: the bank road was rebuilt as a quay and renamed in the same works\n"
+      }
+    ]
+  },
+  "exits": {
+    "view": {
+      "id": "v1",
+      "coverage": "complete"
+    },
+    "links": [
+      {
+        "rel": "related",
+        "to": {
+          "localId": "map-1908"
+        }
+      },
+      {
+        "rel": "related",
+        "to": {
+          "localId": "map-1931"
+        }
+      }
+    ]
+  }
+}

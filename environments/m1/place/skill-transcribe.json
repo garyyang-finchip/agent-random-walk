@@ -1,0 +1,43 @@
+{
+  "arw": "1",
+  "status": "OK",
+  "environment": {
+    "chainId": "11155111",
+    "resolver": "0x13447f88014eca31b80bcee9eb55ae9baa723f40",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+  },
+  "place": {
+    "localId": "skill-transcribe",
+    "version": "1"
+  },
+  "observation": {
+    "visibility": "full",
+    "summary": "Skill listing: transcribe handwritten ledgers. One public sample.",
+    "content": [
+      {
+        "mediaType": "text/plain",
+        "data": "Transcribes handwritten ledger pages into rows of text.\n"
+      }
+    ]
+  },
+  "exits": {
+    "view": {
+      "id": "v1",
+      "coverage": "complete"
+    },
+    "links": [
+      {
+        "rel": "item",
+        "to": {
+          "localId": "sample-ledger"
+        }
+      },
+      {
+        "rel": "up",
+        "to": {
+          "localId": "front"
+        }
+      }
+    ]
+  }
+}

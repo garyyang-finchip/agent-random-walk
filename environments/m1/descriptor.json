@@ -1,0 +1,17 @@
+{
+  "arw": "1",
+  "environment": {
+    "chainId": "11155111",
+    "resolver": "0x13447f88014eca31b80bcee9eb55ae9baa723f40",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+  },
+  "name": "Lantern Market (static demonstration)",
+  "transports": [
+    {
+      "type": "https-json",
+      "version": "1",
+      "entry": "https://raw.githubusercontent.com/garyyang-finchip/agent-random-walk/main/environments/m1/entry.json",
+      "place": "https://raw.githubusercontent.com/garyyang-finchip/agent-random-walk/main/environments/m1/place/{localId}.json"
+    }
+  ]
+}

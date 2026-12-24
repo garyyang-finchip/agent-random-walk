@@ -1,0 +1,43 @@
+{
+  "arw": "1",
+  "status": "OK",
+  "environment": {
+    "chainId": "11155111",
+    "resolver": "0x26300ccbe0ad0c2737665013d4241f5956e538ce",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+  },
+  "place": {
+    "localId": "shelf-harbor",
+    "version": "1"
+  },
+  "observation": {
+    "visibility": "none",
+    "navigationOnly": true
+  },
+  "exits": {
+    "view": {
+      "id": "v1",
+      "coverage": "complete"
+    },
+    "links": [
+      {
+        "rel": "item",
+        "to": {
+          "localId": "recording-quay"
+        }
+      },
+      {
+        "rel": "item",
+        "to": {
+          "localId": "recording-bell"
+        }
+      },
+      {
+        "rel": "item",
+        "to": {
+          "localId": "annex"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "arw": "1",
+  "environment": {
+    "chainId": "11155111",
+    "resolver": "0x26300ccbe0ad0c2737665013d4241f5956e538ce",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+  },
+  "name": "Boundary Bench (static cases for client authors)",
+  "transports": [
+    {
+      "type": "https-json",
+      "version": "1",
+      "entry": "https://raw.githubusercontent.com/garyyang-finchip/agent-random-walk/main/environments/m4/entry.json",
+      "place": "https://raw.githubusercontent.com/garyyang-finchip/agent-random-walk/main/environments/m4/place/{localId}.json"
+    }
+  ]
+}

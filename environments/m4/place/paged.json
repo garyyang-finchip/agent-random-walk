@@ -1,0 +1,39 @@
+{
+  "arw": "1",
+  "status": "OK",
+  "environment": {
+    "chainId": "11155111",
+    "resolver": "0x26300ccbe0ad0c2737665013d4241f5956e538ce",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+  },
+  "place": {
+    "localId": "paged",
+    "version": "1"
+  },
+  "observation": {
+    "visibility": "full",
+    "summary": "Two pages of one view.",
+    "content": [
+      {
+        "mediaType": "text/plain",
+        "data": "Two pages of one view.\n"
+      }
+    ]
+  },
+  "exits": {
+    "view": {
+      "id": "v7",
+      "coverage": "page",
+      "fromStart": true,
+      "next": "paged.exits.2.json"
+    },
+    "links": [
+      {
+        "rel": "item",
+        "to": {
+          "localId": "empty-complete"
+        }
+      }
+    ]
+  }
+}

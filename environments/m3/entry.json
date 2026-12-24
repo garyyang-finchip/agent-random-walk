@@ -1,0 +1,19 @@
+{
+  "arw": "1",
+  "status": "OK",
+  "environment": {
+    "chainId": "11155111",
+    "resolver": "0x26300ccbe0ad0c2737665013d4241f5956e538ce",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+  },
+  "view": {
+    "id": "v1",
+    "selection": "showcase",
+    "coverage": "complete"
+  },
+  "places": [
+    {
+      "localId": "shelf-harbor"
+    }
+  ]
+}

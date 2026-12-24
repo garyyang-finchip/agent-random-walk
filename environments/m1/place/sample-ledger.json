@@ -1,0 +1,48 @@
+{
+  "arw": "1",
+  "status": "OK",
+  "environment": {
+    "chainId": "11155111",
+    "resolver": "0x13447f88014eca31b80bcee9eb55ae9baa723f40",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+  },
+  "place": {
+    "localId": "sample-ledger",
+    "version": "1"
+  },
+  "observation": {
+    "visibility": "full",
+    "summary": "Sample: one handwritten page of a harbour ledger.",
+    "content": [
+      {
+        "mediaType": "text/plain",
+        "data": "Ledger page, handwritten\nPhotographer: I. Vale\n"
+      }
+    ]
+  },
+  "exits": {
+    "view": {
+      "id": "v1",
+      "coverage": "complete"
+    },
+    "links": [
+      {
+        "rel": "related",
+        "to": {
+          "localId": "skill-transcribe"
+        }
+      },
+      {
+        "rel": "via",
+        "to": {
+          "env": {
+            "chainId": "11155111",
+            "resolver": "0x26300ccbe0ad0c2737665013d4241f5956e538ce",
+            "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000002"
+          },
+          "localId": "shelf-harbor"
+        }
+      }
+    ]
+  }
+}

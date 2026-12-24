@@ -1,0 +1,61 @@
+{
+  "arw": "1",
+  "status": "OK",
+  "environment": {
+    "chainId": "11155111",
+    "resolver": "0x13447f88014eca31b80bcee9eb55ae9baa723f40",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+  },
+  "place": {
+    "localId": "skill-colorize",
+    "version": "1"
+  },
+  "observation": {
+    "visibility": "full",
+    "summary": "Skill listing: colorize black-and-white photographs. Two public samples.",
+    "content": [
+      {
+        "mediaType": "text/plain",
+        "data": "Colorizes scanned black-and-white prints. Samples: a harbour print and a street print.\n"
+      }
+    ]
+  },
+  "exits": {
+    "view": {
+      "id": "v1",
+      "coverage": "complete"
+    },
+    "links": [
+      {
+        "rel": "item",
+        "to": {
+          "localId": "sample-harbor"
+        }
+      },
+      {
+        "rel": "item",
+        "to": {
+          "localId": "sample-street"
+        }
+      },
+      {
+        "rel": "author",
+        "to": {
+          "localId": "artist-vale"
+        }
+      },
+      {
+        "rel": "related",
+        "to": {
+          "localId": "skill-transcribe"
+        }
+      },
+      {
+        "rel": "up",
+        "to": {
+          "localId": "front"
+        }
+      }
+    ]
+  }
+}

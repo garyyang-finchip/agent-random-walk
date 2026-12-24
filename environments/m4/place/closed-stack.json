@@ -1,0 +1,12 @@
+{
+  "arw": "1",
+  "status": "ADMISSION_REQUIRED",
+  "environment": {
+    "chainId": "11155111",
+    "resolver": "0x26300ccbe0ad0c2737665013d4241f5956e538ce",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+  },
+  "place": {
+    "localId": "closed-stack"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "arw": "1",
+  "status": "OK",
+  "environment": {
+    "chainId": "11155111",
+    "resolver": "0x26300ccbe0ad0c2737665013d4241f5956e538ce",
+    "environmentId": "0x0000000000000000000000000000000000000000000000000000000000000003"
+  },
+  "place": {
+    "localId": "inactive-link",
+    "version": "1"
+  },
+  "observation": {
+    "visibility": "full",
+    "summary": "One active link and one retracted link.",
+    "content": [
+      {
+        "mediaType": "text/plain",
+        "data": "One active link and one retracted link.\n"
+      }
+    ]
+  },
+  "exits": {
+    "view": {
+      "id": "v1",
+      "coverage": "complete"
+    },
+    "links": [
+      {
+        "rel": "up",
+        "to": {
+          "localId": "bench"
+        },
+        "origin": "native"
+      },
+      {
+        "rel": "related",
+        "to": {
+          "localId": "empty-complete"
+        },
+        "origin": "contributed",
+        "state": "retracted"
+      }
+    ]
+  }
+}
