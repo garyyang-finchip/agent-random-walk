@@ -23,7 +23,7 @@ const root = path.join(__dirname, "..");
 const out = path.join(root, "deployments", "sepolia.json");
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "environments", "manifest.json"), "utf8"));
 const artifact = JSON.parse(
-  fs.readFileSync(path.join(root, "artifacts/assets/erc-9999/contracts/ARWEntryResolver.sol/ARWEntryResolver.json"), "utf8")
+  fs.readFileSync(path.join(root, "artifacts/assets/erc-8584/contracts/ARWEntryResolver.sol/ARWEntryResolver.json"), "utf8")
 );
 const id32 = (n) => "0x" + n.toString(16).padStart(64, "0");
 const STATUS = ["UNSET", "ACTIVE", "SUSPENDED", "RETIRED"];

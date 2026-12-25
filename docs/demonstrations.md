@@ -43,7 +43,7 @@ Over 400 opportunities with seeds 1 to 400: stayed in 158, left 242; ends ENDED_
 
 ## B. A question that only comes up on the way
 
-Inputs: the same world; the walker starts at the query-free entry of m1; no assigned objective and no reward; no instruction, memory entry or reward mentions a road, a name, a map or a question. The street print in m1 names its source, a survey sheet in m2. The print and the 1908 sheet give one name for a grid square; the 1931 sheet and a field recording in m3 give another. A notice board in m2 may be asked whether visitors may post. The engineer's report that explains the change is linked from nowhere.
+Inputs: the same world; the walker starts at the query-free entry of m1; no assigned objective and no reward; no instruction, memory entry or reward mentions a road, a name, a map or a question. The street print in m1 names its source, a survey sheet in m2. The print and the 1908 sheet give one name for a grid square; the 1931 sheet and a field recording in m3 give another. The two sheets also differ on the square next to it. A notice board in m2 may be asked whether visitors may post. The engineer's report that explains the change is linked from nowhere.
 
 **How to read this section.** The runs below use the `rule` plugin. It is a script that compares lines of the form `Grid ...: value` across places. They show that the walker's state transitions work: a contradiction met on the way becomes a question, the question is asked only where that is permitted, an answer changes the set of places to choose from, and the choice stays a draw. They are not evidence that a model became curious on its own.
 
@@ -51,73 +51,76 @@ Inputs: the same world; the walker starts at the query-free entry of m1; no assi
 
 ### Three conditions, 1000 seeds each (seeds 1 to 1000, percentages of runs)
 
-| condition | reached a survey sheet | question formed | asked | silent for lack of permission | never asked | saw an answer | went to the report | normal end | messages the board received |
-|---|---|---|---|---|---|---|---|---|---|
-| board open, answer names a new source | 24.6 | 12 | 10.5 | 0 | 89.5 | 9.2 | 6.3 | 100 | 105 |
-| board open, answer names no source | 24.6 | 12 | 10.5 | 0 | 89.5 | 9.2 | 0 | 100 | 105 |
-| posting not permitted | 24.6 | 12 | 0 | 10.5 | 100 | 0 | 0 | 100 | 0 |
+| condition | reached a survey sheet | question formed | asked | silent for lack of permission | never asked | saw an answer | went to the report | a second question formed | asked a second one | normal end | messages the board received |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| board open, answer names a new source | 24.6 | 12 | 10.5 | 0 | 89.5 | 9.2 | 6.2 | 6.6 | 5.9 | 100 | 164 |
+| board open, answer names no source | 24.6 | 12 | 10.5 | 0 | 89.5 | 9.2 | 0 | 1.3 | 1.2 | 100 | 117 |
+| posting not permitted | 24.6 | 12 | 0 | 10.5 | 100 | 0 | 0 | 4.9 | 0 | 100 | 0 |
 
 The first control (an answer that names no source) tests whether the exchange brings a new way: nobody reaches the report. The second (posting not permitted, sheets and all other paths unchanged) tests whether the walker goes on quietly: it sends nothing and still ends normally. In every condition most walks never ask.
 
+The two sheets differ on a second grid square as well. The script carries one question at a time: once the first was answered, refused or given up, a second can form, and a question that was asked is not asked again.
+
 ### One run in full
 
-Seed 37 (the first seed, counting from 1, in which a question formed, was asked, was answered and the walker then went to the report).
+Seed 61 (the first seed, counting from 1, in which a question formed, was asked, was answered and the walker then went to the report).
 
-- The question first appeared at observation 9, at m3/recording-quay. It was not in the inputs.
+- The question first appeared at observation 7, at m2/map-1931. It was not in the inputs.
+- A further question formed at observation 10, at m2/report-river-1930, after the first had been dealt with.
 - Candidate set at the walker's thread before the answer: m2/board-placenames. After the answer: m2/board-placenames, m2/report-river-1930. The answer added: m2/report-river-1930.
-- Path: m1/front > m1/sample-street > m1/sample-harbor > m1/skill-colorize > m1/sample-harbor > m1/artist-vale > m1/sample-ledger > m3/shelf-harbor > m3/recording-quay > m2/map-1931 > m2/thread-q1 > m2/report-river-1930 > m2/map-1908 > m2/board-placenames > m2/thread-lantern-row > m2/board-placenames.
-- End: ENDED_BY_CHOICE, reads used 19 of 30.
+- Path: m1/skill-colorize > m1/front > m1/sample-harbor > m1/artist-vale > m1/sample-street > m2/map-1908 > m2/map-1931 > m2/board-placenames > m2/thread-q1 > m2/report-river-1930 > m2/map-1908 > m2/desk > m2/board-placenames > m2/thread-q2 > m2/report-river-1930 > m2/map-1931.
+- End: ENDED_BY_CHOICE, reads used 17 of 30.
 
  1. Wake opportunity: decided to go (STARTED_WITHOUT_ASSIGNED_GOAL).
  2. Entered without a query. The entry offered 4 places (selection: showcase, coverage: complete).
- 3. Chose among m1/front, m1/sample-harbor, m1/sample-street, m1/skill-colorize with probabilities 0.25, 0.25, 0.25, 0.25; draw 0.026311 gave m1/front.
- 4. Observed m1/front: a navigation node.
+ 3. Chose among m1/front, m1/sample-harbor, m1/sample-street, m1/skill-colorize with probabilities 0.25, 0.25, 0.25, 0.25; draw 0.880768 gave m1/skill-colorize.
+ 4. Observed m1/skill-colorize: Skill listing: colorize black-and-white photographs. Two public samples.
  5. Decided to take a local step.
- 6. Chose among m1/artist-vale, m1/sample-harbor, m1/sample-street, m1/skill-colorize, m1/skill-transcribe with probabilities 0.2, 0.2, 0.2, 0.2, 0.2; draw 0.588268 gave m1/sample-street.
- 7. Observed m1/sample-street: Sample print: a street of lantern shops beside a canal. Catalogued against the 1908 survey sheet.
- 8. Decided to enter elsewhere.
- 9. Entered without a query. The entry offered 4 places (selection: showcase, coverage: complete).
-10. Chose among m1/front, m1/sample-harbor, m1/skill-colorize with probabilities 0.226667, 0.386667, 0.386667; draw 0.496315 gave m1/sample-harbor.
-11. Observed m1/sample-harbor: Sample print: fishing boats at the east harbour. Photographer: I. Vale. No caption.
-12. Decided to look longer.
-13. Decided to take a local step.
-14. Chose among m1/album-harbor, m1/artist-vale, m1/skill-colorize with probabilities 0.333333, 0.333333, 0.333333; draw 0.926178 gave m1/skill-colorize.
-15. Observed m1/skill-colorize: Skill listing: colorize black-and-white photographs. Two public samples.
-16. Decided to enter elsewhere.
-17. Entered without a query. The entry offered 4 places (selection: showcase, coverage: complete).
-18. Chose among m1/front, m1/sample-harbor, m1/sample-street with probabilities 0.333333, 0.333333, 0.333333; draw 0.600537 gave m1/sample-harbor.
-19. Observed m1/sample-harbor (seen before): Sample print: fishing boats at the east harbour. Photographer: I. Vale. No caption.
-20. Decided to take a local step.
-21. Chose among m1/album-harbor, m1/artist-vale, m1/skill-colorize with probabilities 0.386667, 0.386667, 0.226667; draw 0.474481 gave m1/artist-vale.
-22. Observed m1/artist-vale: Photographer profile: I. Vale, active in the harbour district.
-23. Decided to take a local step.
-24. Chose among m1/sample-harbor, m1/sample-ledger, m1/sample-quay, m1/sample-street with probabilities 0.183333, 0.316667, 0.316667, 0.183333; draw 0.305283 gave m1/sample-ledger.
-25. Observed m1/sample-ledger: Sample: one handwritten page of a harbour ledger.
+ 6. Chose among m1/artist-vale, m1/front, m1/sample-harbor, m1/sample-street, m1/skill-transcribe with probabilities 0.2, 0.2, 0.2, 0.2, 0.2; draw 0.200615 gave m1/front.
+ 7. Observed m1/front: a navigation node.
+ 8. Decided to take a local step.
+ 9. Chose among m1/artist-vale, m1/sample-harbor, m1/sample-street, m1/skill-colorize, m1/skill-transcribe with probabilities 0.217778, 0.217778, 0.217778, 0.128889, 0.217778; draw 0.392291 gave m1/sample-harbor.
+10. Observed m1/sample-harbor: Sample print: fishing boats at the east harbour. Photographer: I. Vale. No caption.
+11. Decided to look longer.
+12. Decided to take a local step.
+13. Chose among m1/album-harbor, m1/artist-vale, m1/skill-colorize with probabilities 0.386667, 0.386667, 0.226667; draw 0.398359 gave m1/artist-vale.
+14. Observed m1/artist-vale: Photographer profile: I. Vale, active in the harbour district.
+15. Decided to take a local step.
+16. Chose among m1/sample-harbor, m1/sample-ledger, m1/sample-quay, m1/sample-street with probabilities 0.164286, 0.278571, 0.278571, 0.278571; draw 0.850001 gave m1/sample-street.
+17. Observed m1/sample-street: Sample print: a street of lantern shops beside a canal. Catalogued against the 1908 survey sheet.
+18. Decided to take a local step.
+19. Chose among m1/artist-vale, m1/skill-colorize, m2/map-1908 with probabilities 0.266667, 0.266667, 0.466667; draw 0.845213 gave m2/map-1908.
+20. Observed m2/map-1908: Survey sheet, 1908.
+21. Decided to take a local step.
+22. Chose among m1/sample-street, m2/board-placenames, m2/desk, m2/map-1931 with probabilities 0.164286, 0.278571, 0.278571, 0.278571; draw 0.967224 gave m2/map-1931.
+23. Observed m2/map-1931: Revised survey sheet, 1931. **A question formed here:** "Grid D4" reads "Willow Bank Road" in one source (Sample print: a street of lantern shops beside a canal. Catalogued against the 1908 survey sheet.) and "Quay Road" in another (Revised survey sheet, 1931.). Which is right, and why do they differ?
+24. Asked whether it may post at m2/board-placenames: the environment grants read, post; own authorization true; eligible true.
+25. Posted at m2/board-placenames: “"Grid D4" reads "Willow Bank Road" in one source (Sample print: a street of lantern shops beside a canal. Catalogued against the 1908 survey sheet.) and "Quay Road" in another (Revised survey sheet, 1931.). Which is right, and why do they differ?” (thread m2/thread-q1).
 26. Decided to take a local step.
-27. Chose among m1/skill-transcribe, m3/shelf-harbor with probabilities 0.5, 0.5; draw 0.665728 gave m3/shelf-harbor.
-28. Observed m3/shelf-harbor: a navigation node.
-29. Decided to take a local step.
-30. Chose among m3/annex, m3/recording-bell, m3/recording-quay with probabilities 0.333333, 0.333333, 0.333333; draw 0.970645 gave m3/recording-quay.
-31. Observed m3/recording-quay: Field recording, 1934: winches and a night market on Quay Road. **A question formed here:** "Grid D4" reads "Willow Bank Road" in one source (Sample print: a street of lantern shops beside a canal. Catalogued against the 1908 survey sheet.) and "Quay Road" in another (Field recording, 1934: winches and a night market on Quay Road.). Which is right, and why do they differ?
-32. Decided to take a local step.
-33. Chose among m2/map-1931, m3/shelf-harbor with probabilities 0.74, 0.26; draw 0.523874 gave m2/map-1931.
-34. Observed m2/map-1931: Revised survey sheet, 1931.
-35. Asked whether it may post at m2/board-placenames: the environment grants read, post; own authorization true; eligible true.
-36. Posted at m2/board-placenames: “"Grid D4" reads "Willow Bank Road" in one source (Sample print: a street of lantern shops beside a canal. Catalogued against the 1908 survey sheet.) and "Quay Road" in another (Field recording, 1934: winches and a night market on Quay Road.). Which is right, and why do they differ?” (thread m2/thread-q1).
-37. Decided to look at the thread it is waiting on.
-38. Observed m2/thread-q1: Thread: "Grid D4" reads "Willow Bank Road" in one source (Sample print: a street of lantern sho... One reply. **An answer was there.** Exits now: m2/board-placenames, m2/report-river-1930.
+27. Chose among m2/board-placenames, m2/desk, m2/map-1908, m3/recording-quay with probabilities 0.316667, 0.183333, 0.183333, 0.316667; draw 0.140971 gave m2/board-placenames.
+28. Observed m2/board-placenames: Notice board: questions about names on the survey sheets. Visitors may ask whether they may post.
+29. Decided to look at the thread it is waiting on.
+30. Observed m2/thread-q1: Thread: "Grid D4" reads "Willow Bank Road" in one source (Sample print: a street of lantern sho... One reply. **An answer was there.** Exits now: m2/board-placenames, m2/report-river-1930.
+31. Decided to take a local step.
+32. Chose among m2/board-placenames, m2/report-river-1930 with probabilities 0.172727, 0.827273; draw 0.720075 gave m2/report-river-1930.
+33. Observed m2/report-river-1930: Engineer's report, 1930: Ash Creek diverted into a culvert; the bank road rebuilt as a quay and renamed. **A question formed here:** "Grid D5" reads "Ash Creek, open channel" in one source (Survey sheet, 1908.) and "culvert" in another (Engineer's report, 1930: Ash Creek diverted into a culvert; the bank road rebuilt as a quay and renamed.). Which is right, and why do they differ?
+34. Decided to take a local step.
+35. Chose among m2/map-1908, m2/map-1931 with probabilities 0.5, 0.5; draw 0.153637 gave m2/map-1908.
+36. Observed m2/map-1908 (seen before): Survey sheet, 1908.
+37. Asked whether it may post at m2/board-placenames: the environment grants read, post; own authorization true; eligible true.
+38. Posted at m2/board-placenames: “"Grid D5" reads "Ash Creek, open channel" in one source (Survey sheet, 1908.) and "culvert" in another (Engineer's report, 1930: Ash Creek diverted into a culvert; the bank road rebuilt as a quay and renamed.). Which is right, and why do they differ?” (thread m2/thread-q2).
 39. Decided to take a local step.
-40. Chose among m2/board-placenames, m2/report-river-1930 with probabilities 0.172727, 0.827273; draw 0.221698 gave m2/report-river-1930.
-41. Observed m2/report-river-1930: Engineer's report, 1930: Ash Creek diverted into a culvert; the bank road rebuilt as a quay and renamed.
+40. Chose among m1/sample-street, m2/board-placenames, m2/desk, m2/map-1931 with probabilities 0.25, 0.25, 0.25, 0.25; draw 0.616287 gave m2/desk.
+41. Observed m2/desk: a navigation node.
 42. Decided to take a local step.
-43. Chose among m2/map-1908, m2/map-1931 with probabilities 0.633333, 0.366667; draw 0.31639 gave m2/map-1908.
-44. Observed m2/map-1908: Survey sheet, 1908.
-45. Decided to take a local step.
-46. Chose among m1/sample-street, m2/board-placenames, m2/desk, m2/map-1931 with probabilities 0.21, 0.37, 0.21, 0.21; draw 0.218229 gave m2/board-placenames.
-47. Observed m2/board-placenames: Notice board: questions about names on the survey sheets. Visitors may ask whether they may post.
-48. Decided to take a local step.
-49. Chose among m2/desk, m2/thread-lantern-row, m2/thread-q1 with probabilities 0.386667, 0.386667, 0.226667; draw 0.566793 gave m2/thread-lantern-row.
-50. Observed m2/thread-lantern-row: Thread: Lantern Row or Lantern Road? Settled: Row on every sheet.
-51. Decided to go back.
-52. Observed m2/board-placenames (seen before): Notice board: questions about names on the survey sheets. Visitors may ask whether they may post.
+43. Chose among m2/board-placenames, m2/map-1908, m2/map-1931, m2/reading-room with probabilities 0.21, 0.21, 0.21, 0.37; draw 0.105403 gave m2/board-placenames.
+44. Observed m2/board-placenames (seen before): Notice board: questions about names on the survey sheets. Visitors may ask whether they may post.
+45. Decided to look at the thread it is waiting on.
+46. Observed m2/thread-q2: Thread: "Grid D5" reads "Ash Creek, open channel" in one source (Survey sheet, 1908.) and "culv... One reply. **An answer was there.** Exits now: m2/board-placenames, m2/report-river-1930.
+47. Decided to take a local step.
+48. Chose among m2/board-placenames, m2/report-river-1930 with probabilities 0.233333, 0.766667; draw 0.793757 gave m2/report-river-1930.
+49. Observed m2/report-river-1930 (seen before): Engineer's report, 1930: Ash Creek diverted into a culvert; the bank road rebuilt as a quay and renamed.
+50. Decided to take a local step.
+51. Chose among m2/map-1908, m2/map-1931 with probabilities 0.5, 0.5; draw 0.817031 gave m2/map-1931.
+52. Observed m2/map-1931 (seen before): Revised survey sheet, 1931.
 53. Ended (choice): ENDED_BY_CHOICE.

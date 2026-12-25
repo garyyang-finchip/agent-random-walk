@@ -89,7 +89,7 @@ async function main() {
     const owner = await provider.getSigner(0);
     const other = await provider.getSigner(1);
     const artifact = JSON.parse(
-      fs.readFileSync(path.join(root, "artifacts/assets/erc-9999/contracts/ARWEntryResolver.sol/ARWEntryResolver.json"), "utf8")
+      fs.readFileSync(path.join(root, "artifacts/assets/erc-8584/contracts/ARWEntryResolver.sol/ARWEntryResolver.json"), "utf8")
     );
     const deploy = async (signer) => {
       const c = await new ethers.ContractFactory(artifact.abi, artifact.bytecode, signer).deploy();

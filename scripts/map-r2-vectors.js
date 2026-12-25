@@ -3,7 +3,7 @@
 // Maps the 39 review fixtures of round 2 (test/fixtures/ARW-R2-Vectors.json)
 // onto the fields the specification defines, and adds cases for the ABI of
 // the resolver, references, the place template and the descriptor document.
-// Writes assets/erc-9999/vectors/arw-vectors.json.
+// Writes assets/erc-8584/vectors/arw-vectors.json.
 //
 // The review fixtures fixed the expected behaviour before any field had a
 // name. Their own field names are not a wire format. docs/vector-mapping.md
@@ -269,16 +269,45 @@ cases.push(
   }
 );
 
+// Entry batches (section 4.5) and a walk that ends at one (section 3.8). A
+// batch is not a list of exits: only a complete, empty batch shows that the
+// entry offers nothing.
+const whole = { id: "v1", selection: "showcase", coverage: "complete" };
+const batch = (id, pages, excluded, expected) => ({ id, rule: "entry-batch", input: { pages, excluded }, expected });
+cases.push(
+  batch("B01", [{ view: whole, places: [] }], [], { complete: true, offered: 0, outcome: "NOTHING_OFFERED", end: "NO_VISIBLE_EXITS" }),
+  batch("B02", [{ view: { id: "v1", selection: "sample", coverage: "sample" }, places: [] }], [], { complete: false, offered: 0, outcome: "VIEW_INCOMPLETE", end: "ENDED_BY_CHOICE" }),
+  batch("B03", [{ view: { id: "v1", selection: "recent", coverage: "truncated" }, places: [] }], [], { complete: false, offered: 0, outcome: "VIEW_INCOMPLETE", end: "ENDED_BY_CHOICE" }),
+  batch("B04", [{ view: { id: "v1", selection: "showcase", coverage: "page", fromStart: true, next: "page-2" }, places: [] }], [], { complete: false, offered: 0, outcome: "VIEW_INCOMPLETE", end: "ENDED_BY_CHOICE" }),
+  batch(
+    "B05",
+    [
+      { view: { id: "v1", selection: "showcase", coverage: "page", fromStart: true, next: "page-2" }, places: [] },
+      { view: { id: "v1", selection: "showcase", coverage: "page", fromStart: false, next: null }, places: [] },
+    ],
+    [],
+    { complete: true, offered: 0, outcome: "NOTHING_OFFERED", end: "NO_VISIBLE_EXITS" }
+  ),
+  batch("B06", [{ view: whole, places: [{ localId: "front" }] }], ["front"], { complete: true, offered: 1, outcome: "ALL_REMOVED_BY_WALKER", end: "ENDED_BY_CHOICE" }),
+  batch("B07", [{ view: whole, places: [{ localId: "front" }, { localId: "quay" }] }], ["front"], { complete: true, offered: 2, outcome: "HAS_PLACE", end: null }),
+  {
+    id: "B08",
+    rule: "end",
+    input: { opened: true, observations: 0, discovery: false, contact: false, reward: 0, stop: "choice" },
+    expected: { end: "ENDED_BY_CHOICE", normal: true, emptyReturn: false },
+  }
+);
+
 const out = {
   title: "Agent Random Walk test vectors",
-  version: "0.1.0",
+  version: "0.1.2",
   note:
-    "Cases W, L, N, X, I and G carry over the 39 review fixtures of round 2 with the field names of the specification. Cases A, R, T and D were added for the resolver ABI, references, the place template and the descriptor document. Fractions are exact. Draws lie in [0, 1); a bin includes its left edge and excludes its right edge.",
+    "Cases W, L, N, X, I and G carry over the 39 review fixtures of round 2 with the field names of the specification. Cases A, R, T and D were added for the resolver ABI, references, the place template and the descriptor document, and cases B for entry batches and for a walk that ends at one. Fractions are exact. Draws lie in [0, 1); a bin includes its left edge and excludes its right edge.",
   environments: env,
   cases,
 };
 
-const file = path.join(root, "assets/erc-9999/vectors/arw-vectors.json");
+const file = path.join(root, "assets/erc-8584/vectors/arw-vectors.json");
 fs.mkdirSync(path.dirname(file), { recursive: true });
 fs.writeFileSync(file, JSON.stringify(out, null, 2) + "\n");
 const byRule = {};

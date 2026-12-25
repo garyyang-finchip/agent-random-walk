@@ -1,6 +1,6 @@
 # From the review fixtures to the formal vectors
 
-The 39 review fixtures of round 2 (`test/fixtures/ARW-R2-Vectors.json`) fixed the expected behaviour before any field had a name. Their own field names are not a wire format. `scripts/map-r2-vectors.js` carries every one of them over to the fields of the specification, under the same identifier, and adds 24 cases. The result is `assets/erc-9999/vectors/arw-vectors.json` (63 cases).
+The 39 review fixtures of round 2 (`test/fixtures/ARW-R2-Vectors.json`) fixed the expected behaviour before any field had a name. Their own field names are not a wire format. `scripts/map-r2-vectors.js` carries every one of them over to the fields of the specification, under the same identifier, and adds 32 cases. The result is `assets/erc-8584/vectors/arw-vectors.json` (71 cases).
 
 `test/vectors.test.js` runs the fixtures as they were handed over and then the formal vectors. `clients/py/run_vectors.py` runs the 33 formal vectors that concern a reading client (`exit-view`, `abi`, `reference`, `place-template`, `descriptor`) against the Python client.
 
@@ -63,7 +63,7 @@ The 39 review fixtures of round 2 (`test/fixtures/ARW-R2-Vectors.json`) fixed th
 
 The formal record of an end separates how the walk ended (`end`) from whether it counts as normal and as an empty return. The end states are `ENTRY_FAILURE`, `ENDED_BY_CHOICE`, `NO_VISIBLE_EXITS`, `BUDGET_EXHAUSTED`, `INTERRUPTED` and `RUNTIME_FAILURE`.
 
-## The 24 added cases
+## The 32 added cases
 
 | Cases | Rule | What they fix |
 |---|---|---|
@@ -71,6 +71,8 @@ The formal record of an end separates how the walk ended (`end`) from whether it
 | R01 to R05 | `reference` | normalization and comparison of environment references: a numeric chain id, upper-case hexadecimal, the same identifier under another resolver, and two invalid forms |
 | T01 to T03 | `place-template` | percent-encoding of a local identifier in the place template |
 | D01 to D11 | `descriptor` | checks of the descriptor document, carried in `data:` URIs so that they need no network: a valid document, a wrong digest, a descriptor that names another environment, an unsupported version, no supported transport, a byte order mark, a body that is not JSON, unknown members and transports, and the resolver statuses suspended, retired and unset |
+| B01 to B07 | `entry-batch` | what a batch read at an entry leaves a walker with (sections 3.8 and 4.5): a complete empty batch, an empty sample, an empty truncated batch, the first page only, all pages of one view, a place the walker removed itself, and a batch with a place it can enter. Completeness is judged as for a list of exits |
+| B08 | `end` | a walk that ends by choice before any place was observed is a normal end and not an empty return |
 
 ## Further tests
 

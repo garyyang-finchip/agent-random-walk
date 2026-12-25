@@ -27,7 +27,7 @@ module.exports = {
   // deployment script is rehearsed.
   networks: { hardhat: { chainId: process.env.HARDHAT_CHAIN_ID ? Number(process.env.HARDHAT_CHAIN_ID) : 31337 } },
   paths: {
-    sources: "./assets/erc-9999/contracts",
+    sources: "./assets/erc-8584/contracts",
     tests: "./test",
     cache: "./cache",
     artifacts: "./artifacts",

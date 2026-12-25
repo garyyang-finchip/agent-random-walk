@@ -12,17 +12,22 @@
 //   2. what kind of move: look longer, a local step, back, or enter elsewhere?
 //   3. if a local step: which of the places visible from here?
 //
+// The budget counts logical reads: one for an entry and one for a place,
+// however many requests the client needs for it (a call to the resolver, the
+// descriptor, the pages of a list). The walker checks what is left before
+// every logical read and starts none it cannot pay for.
+//
 // Nothing in here is part of the specification except the properties the
 // tests check. The numbers in DEFAULTS are examples.
 
 const { candidateSet, distributionFloat, pickFloat } = require("../lib/select");
-const { classifyWake, classifyEnd, eligible } = require("../lib/rules");
+const { classifyWake, classifyEnd, entryOutcome, eligible } = require("../lib/rules");
 const { placeKey, envKey } = require("../lib/refs");
 const none = require("./interest/none");
 
 const DEFAULTS = {
   epsilon: 0.2, // share of a uniform draw in every local choice, 0 < epsilon <= 1
-  budget: 12, // upper bound on reads in one walk; it does not have to be used up
+  budget: 12, // upper bound on logical reads (entries and places) in one walk; it does not have to be used up
   goProbability: 0.6, // chance to leave at a wake opportunity
   stopBase: 0.08, // chance to stop after an observation
   stopPerDullStep: 0.07, // added for every observation in a row that brought nothing new
@@ -50,7 +55,9 @@ class Walker {
   // opts.client    a reading client (entry, place)
   // opts.rng       { next() } giving draws in [0, 1)
   // opts.entries   environment references the walker knows how to enter
-  // opts.interest  an interest plugin (default: none)
+  // opts.interest  an interest plugin (default: none): observe, weigh, speak and
+  //                mood, and optionally spoke, refused, expired and ended, which
+  //                tell it what became of something it wanted to say
   // opts.policy    overrides for DEFAULTS
   // opts.memory    memory kept across walks (default: fresh)
   // opts.talk      { grants(hint), send({ action, at, text, hint }) } or null
@@ -122,6 +129,12 @@ class Walker {
     return chosen;
   }
 
+  // Chooses a way in. Returns one of
+  //   { target }            a place to read next
+  //   { failed: true }      there is no way in, or the entry could not be read
+  //   { budget: true }      nothing is left to pay for reading an entry
+  //   { empty: true, view } the entry was read and there is nowhere to go from
+  //                         it; `view` says why
   async _enter(from) {
     const options = this._entrances(from);
     if (options.length === 0) return { failed: true };
@@ -129,6 +142,10 @@ class Walker {
     if (pick.kind === "place") {
       this.note("enter", { via: pick.why, place: placeKey(pick.place) });
       return { target: pick.place };
+    }
+    if (this.reads >= this.policy.budget) {
+      this.note("budget", { wanted: "entry", environment: envKey(pick.env), reads: this.reads });
+      return { budget: true };
     }
     const e = await this.client.entry(pick.env);
     this.reads += 1;
@@ -146,9 +163,28 @@ class Walker {
     const refs = {};
     for (const p of e.places) refs[placeKey(p)] = p;
     // A walker that enters elsewhere does not pick the place it stands on.
-    const here = from ? placeKey(from) : null;
-    const cs = candidateSet(Object.keys(refs).filter((k) => k !== here), [...this.blocked]);
-    if (cs.candidates.length === 0) return { empty: true };
+    const offered = Object.keys(refs);
+    const removed = from ? [...this.blocked, placeKey(from)] : [...this.blocked];
+    const cs = candidateSet(offered, removed);
+    const what = entryOutcome({ complete: e.complete === true, places: offered, excluded: removed });
+    if (what.outcome !== "HAS_PLACE") {
+      // A batch is not a list of exits, and three different things can leave
+      // the walker with nowhere to go. Only a complete, empty batch shows that
+      // the entry offers nothing. An empty partial batch (a sample, a
+      // truncated list, pages that were not all obtained) shows nothing about
+      // what else there is. And places that were offered but that the walker
+      // removed itself were visible.
+      const view = {
+        environment: envKey(pick.env),
+        coverage: e.view ? e.view.coverage : null,
+        complete: e.complete === true,
+        offered: offered.length,
+        removedByWalker: offered.length,
+        reason: what.outcome,
+      };
+      this.note("nowhere", view);
+      return { empty: true, view, stop: what.stop };
+    }
     return { target: refs[this._choose(cs.candidates, {})] };
   }
 
@@ -196,16 +232,30 @@ class Walker {
     this.blocked = new Set(P.exclude);
     this.question = null;
     this.firstQuestionAt = null;
+    this.questions = [];
     const trail = [];
     let dull = 0;
     let current = null;
     let previous = null;
     let stop = null;
+    let endView = null; // why there was nowhere to go, if the walk ends at an entry
+
+    // What an attempt to enter means for the walk. Stopping at an entry whose
+    // view was partial, or whose places the walker removed itself, is the
+    // walker's choice; "no visible exits" is kept for the complete, empty batch.
+    const settle = (e) => {
+      if (e.failed) return "failure";
+      if (e.budget) return "budget";
+      if (e.empty) {
+        endView = e.view;
+        return e.stop;
+      }
+      return null;
+    };
 
     let ent = await this._enter();
     let target = ent.target || null;
-    if (ent.failed) stop = "failure";
-    else if (ent.empty) stop = "no-visible-exits";
+    stop = settle(ent);
 
     while (!stop) {
       this.onTick();
@@ -226,8 +276,7 @@ class Walker {
           this.blocked.add(key);
           if (!current) {
             ent = await this._enter();
-            if (ent.failed) stop = "failure";
-            else if (ent.empty) stop = "no-visible-exits";
+            stop = settle(ent);
             target = ent.target || null;
             continue;
           }
@@ -249,15 +298,23 @@ class Walker {
               memory: this.memory,
               firstVisit,
             }) || {};
-          if (sig.question && this.firstQuestionAt === null) {
-            this.firstQuestionAt = { observation: this.observations, place: key };
-            this.question = sig.question;
+          if (sig.question) {
+            this.questions.push({ observation: this.observations, place: key, text: sig.question });
+            if (this.firstQuestionAt === null) {
+              this.firstQuestionAt = { observation: this.observations, place: key };
+              this.question = sig.question;
+            }
             this.gains.discovery = true;
           }
           if (sig.replySeen) this.repliesSeen += 1;
           if (this.waiting && placeKey(this.waiting.place) === key) {
             this.waiting.checks += 1;
-            if (sig.replySeen || this.waiting.checks >= P.waitChecks) this.waiting = null;
+            if (sig.replySeen) this.waiting = null;
+            else if (this.waiting.checks >= P.waitChecks) {
+              // Bounded waiting: the walker lets the matter go and does not ask again.
+              if (this.interest.expired) this.interest.expired({ memory: this.memory, thread: this.waiting.place });
+              this.waiting = null;
+            }
           }
           const looks = 1 + (sig.dwell || 0);
           this.dwell[key] = (this.dwell[key] || 0) + looks;
@@ -353,6 +410,7 @@ class Walker {
     }
 
     this.memory.walks += 1;
+    if (this.interest.ended) this.interest.ended({ memory: this.memory });
     const end = classifyEnd({
       opened: this.opened,
       observations: this.observations,
@@ -361,10 +419,11 @@ class Walker {
       reward: this.gains.reward,
       stop,
     });
-    this.note("end", { stop, ...end });
+    this.note("end", { stop, ...end, entryView: endView });
     return {
       stop,
       end,
+      entryView: endView,
       opened: this.opened,
       observations: this.observations,
       reads: this.reads,
@@ -376,6 +435,7 @@ class Walker {
       repliesSeen: this.repliesSeen,
       question: this.question,
       firstQuestionAt: this.firstQuestionAt,
+      questions: this.questions,
       dwell: this.dwell,
       trail,
       journal: this.journal,

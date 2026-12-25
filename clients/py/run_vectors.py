@@ -3,7 +3,7 @@
 implementation: resolver ABI, references, place template, descriptor checks
 and the conclusions drawn from exit lists.
 
-    python3 clients/py/run_vectors.py assets/erc-9999/vectors/arw-vectors.json
+    python3 clients/py/run_vectors.py assets/erc-8584/vectors/arw-vectors.json
 """
 
 import json

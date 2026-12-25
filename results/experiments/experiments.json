@@ -27,6 +27,51 @@
     "waitForDispatch": {
       "wakeOpportunities": 300,
       "departures": 0
+    },
+    "oneWalker": {
+      "seed": 37,
+      "ticks": 400,
+      "stayedIn": 166,
+      "left": 234,
+      "ends": {
+        "BUDGET_EXHAUSTED": 1,
+        "ENDED_BY_CHOICE": 233
+      },
+      "emptyReturns": 234,
+      "distinctSequencesOfPlaces": 166,
+      "distinctPlaces": 19,
+      "environments": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "quarters": [
+        {
+          "opportunities": 100,
+          "walks": 60,
+          "meanObservationsPerWalk": 3.87,
+          "placesSeenForTheFirstTime": 19
+        },
+        {
+          "opportunities": 100,
+          "walks": 61,
+          "meanObservationsPerWalk": 3.34,
+          "placesSeenForTheFirstTime": 0
+        },
+        {
+          "opportunities": 100,
+          "walks": 63,
+          "meanObservationsPerWalk": 3.4,
+          "placesSeenForTheFirstTime": 0
+        },
+        {
+          "opportunities": 100,
+          "walks": 50,
+          "meanObservationsPerWalk": 3.18,
+          "placesSeenForTheFirstTime": 0
+        }
+      ],
+      "requestsCarryingAQuery": 0
     }
   },
   "B": {
@@ -142,7 +187,7 @@
       {
         "condition": "interest and memory",
         "variant": "original",
-        "meanLooks": 1,
+        "meanLooksWanted": 1,
         "questionFormed": 0,
         "wentToExplanation": 53.8,
         "posted": 0
@@ -150,7 +195,7 @@
       {
         "condition": "interest and memory",
         "variant": "paraphrase",
-        "meanLooks": 1,
+        "meanLooksWanted": 1,
         "questionFormed": 0,
         "wentToExplanation": 53.8,
         "posted": 0
@@ -158,7 +203,7 @@
       {
         "condition": "interest and memory",
         "variant": "contradiction",
-        "meanLooks": 2,
+        "meanLooksWanted": 2,
         "questionFormed": 100,
         "wentToExplanation": 65.2,
         "posted": 100
@@ -166,7 +211,7 @@
       {
         "condition": "interest and memory",
         "variant": "noise",
-        "meanLooks": 1,
+        "meanLooksWanted": 1,
         "questionFormed": 0,
         "wentToExplanation": 53.8,
         "posted": 0
@@ -174,7 +219,7 @@
       {
         "condition": "interest off",
         "variant": "original",
-        "meanLooks": 1,
+        "meanLooksWanted": 1,
         "questionFormed": 0,
         "wentToExplanation": 53.8,
         "posted": 0
@@ -182,7 +227,7 @@
       {
         "condition": "interest off",
         "variant": "paraphrase",
-        "meanLooks": 1,
+        "meanLooksWanted": 1,
         "questionFormed": 0,
         "wentToExplanation": 53.8,
         "posted": 0
@@ -190,7 +235,7 @@
       {
         "condition": "interest off",
         "variant": "contradiction",
-        "meanLooks": 1,
+        "meanLooksWanted": 1,
         "questionFormed": 0,
         "wentToExplanation": 53.8,
         "posted": 0
@@ -198,41 +243,41 @@
       {
         "condition": "interest off",
         "variant": "noise",
-        "meanLooks": 1,
+        "meanLooksWanted": 1,
         "questionFormed": 0,
         "wentToExplanation": 53.8,
         "posted": 0
       },
       {
-        "condition": "memory off",
+        "condition": "memory of facts off",
         "variant": "original",
-        "meanLooks": 1,
+        "meanLooksWanted": 1,
         "questionFormed": 0,
-        "wentToExplanation": 49.8,
+        "wentToExplanation": 53.8,
         "posted": 0
       },
       {
-        "condition": "memory off",
+        "condition": "memory of facts off",
         "variant": "paraphrase",
-        "meanLooks": 1,
+        "meanLooksWanted": 1,
         "questionFormed": 0,
-        "wentToExplanation": 49.8,
+        "wentToExplanation": 53.8,
         "posted": 0
       },
       {
-        "condition": "memory off",
+        "condition": "memory of facts off",
         "variant": "contradiction",
-        "meanLooks": 1,
+        "meanLooksWanted": 1,
         "questionFormed": 0,
-        "wentToExplanation": 49.8,
+        "wentToExplanation": 53.8,
         "posted": 0
       },
       {
-        "condition": "memory off",
+        "condition": "memory of facts off",
         "variant": "noise",
-        "meanLooks": 1,
+        "meanLooksWanted": 1,
         "questionFormed": 0,
-        "wentToExplanation": 49.8,
+        "wentToExplanation": 53.8,
         "posted": 0
       }
     ]
@@ -381,49 +426,57 @@
         "permission": "may post",
         "reply": "answer with a new source",
         "question": 45,
+        "secondQuestion": 27,
         "asked": 35,
+        "askedTwice": 23,
         "silenced": 0,
         "refused": 0,
         "answered": 33,
         "lookedAgain": 33,
-        "visitedReport": 28,
+        "visitedReport": 27,
         "normal": 300,
-        "postsReceived": 35,
-        "meanReads": 7.21
+        "postsReceived": 58,
+        "meanReads": 7.36
       },
       {
         "permission": "may post",
         "reply": "answer without one",
         "question": 45,
+        "secondQuestion": 8,
         "asked": 35,
+        "askedTwice": 6,
         "silenced": 0,
         "refused": 0,
         "answered": 33,
         "lookedAgain": 33,
         "visitedReport": 0,
         "normal": 300,
-        "postsReceived": 35,
-        "meanReads": 6.9
+        "postsReceived": 41,
+        "meanReads": 6.96
       },
       {
         "permission": "may post",
         "reply": "no answer",
         "question": 45,
+        "secondQuestion": 3,
         "asked": 35,
+        "askedTwice": 2,
         "silenced": 0,
         "refused": 0,
         "answered": 0,
         "lookedAgain": 33,
         "visitedReport": 0,
         "normal": 300,
-        "postsReceived": 35,
-        "meanReads": 7.12
+        "postsReceived": 37,
+        "meanReads": 7.09
       },
       {
         "permission": "may not post",
         "reply": "answer with a new source",
         "question": 45,
+        "secondQuestion": 16,
         "asked": 0,
+        "askedTwice": 0,
         "silenced": 35,
         "refused": 0,
         "answered": 0,
@@ -431,13 +484,15 @@
         "visitedReport": 0,
         "normal": 300,
         "postsReceived": 0,
-        "meanReads": 7.12
+        "meanReads": 6.89
       },
       {
         "permission": "may not post",
         "reply": "answer without one",
         "question": 45,
+        "secondQuestion": 16,
         "asked": 0,
+        "askedTwice": 0,
         "silenced": 35,
         "refused": 0,
         "answered": 0,
@@ -445,13 +500,15 @@
         "visitedReport": 0,
         "normal": 300,
         "postsReceived": 0,
-        "meanReads": 7.12
+        "meanReads": 6.89
       },
       {
         "permission": "may not post",
         "reply": "no answer",
         "question": 45,
+        "secondQuestion": 16,
         "asked": 0,
+        "askedTwice": 0,
         "silenced": 35,
         "refused": 0,
         "answered": 0,
@@ -459,12 +516,13 @@
         "visitedReport": 0,
         "normal": 300,
         "postsReceived": 0,
-        "meanReads": 7.12
+        "meanReads": 6.89
       }
     ]
   },
   "G": {
-    "relation": "m3/recording-quay related m2/report-river-1930, published by one walker in one copy only",
+    "relation": "m3/recording-quay related m2/report-river-1930",
+    "plantedBy": "the experiment, in one copy only; no walker decided to publish it",
     "copyWithout": {
       "reachablePlaces": 19,
       "reportReachable": false,
@@ -505,8 +563,8 @@
         "program": "reference walker, rule plugin",
         "departuresWithoutInstruction": 300,
         "distinctPaths": 251,
-        "distinctPlaces": 21,
-        "meanTrailLength": 6.22,
+        "distinctPlaces": 22,
+        "meanTrailLength": 6.23,
         "note": "as above, biased by a script"
       },
       {
@@ -541,14 +599,19 @@
     }
   },
   "totals": {
-    "wakeOpportunities": 8700,
-    "departures": 8579,
-    "normalEnds": 8579,
+    "wakeOpportunities": 9100,
+    "decisionLeftToTheWalker": {
+      "opportunities": 700,
+      "departures": 413
+    },
+    "departureFixedByTheExperiment": 8400,
+    "departures": 8813,
+    "normalEnds": 8813,
     "failures": 0,
     "questions": 670,
-    "posts": 505,
-    "repliesSeen": 66,
-    "reads": 40013,
-    "postsReceived": 505
+    "posts": 536,
+    "repliesSeen": 93,
+    "reads": 42442,
+    "postsReceived": 536
   }
 }

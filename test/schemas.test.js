@@ -6,7 +6,7 @@ const path = require("path");
 const Ajv2020 = require("ajv/dist/2020");
 const { SimHost } = require("../sim/host");
 
-const schemaDir = path.join(__dirname, "..", "assets", "erc-9999", "schemas");
+const schemaDir = path.join(__dirname, "..", "assets", "erc-8584", "schemas");
 const load = (name) => JSON.parse(fs.readFileSync(path.join(schemaDir, name), "utf8"));
 const ajv = new Ajv2020({ allErrors: true, strict: false });
 const validate = {

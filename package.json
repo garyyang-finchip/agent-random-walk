@@ -1,6 +1,6 @@
 {
   "name": "agent-random-walk",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "description": "Agent Random Walk: self-initiated random walks by agents, with query-free entry and local navigation across open information environments",
   "license": "CC0-1.0",
@@ -10,7 +10,7 @@
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
-    "vectors": "node scripts/map-r2-vectors.js && python3 clients/py/run_vectors.py assets/erc-9999/vectors/arw-vectors.json",
+    "vectors": "node scripts/map-r2-vectors.js && python3 clients/py/run_vectors.py assets/erc-8584/vectors/arw-vectors.json",
     "interop": "hardhat compile && node scripts/interop.js",
     "experiments": "node experiments/run.js",
     "demos": "node demos/run.js",

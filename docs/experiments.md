@@ -20,6 +20,30 @@ A static world, 300 wake opportunities that carry no content, no task queue, no 
 
 Control with an assigned destination in the inputs of the run: NOT_STARTED 121, ASSIGNED_TASK 179; recorded as walks: 0. A program that waits for dispatch left 0 times in 300 opportunities.
 
+### One walker, one memory
+
+The runs above build a new walker for every opportunity. Here one walker with one memory gets 400 opportunities in a row (seed 37, no interest plugin, nothing to talk to, nothing rebuilt between walks).
+
+|  | count |
+|---|---|
+| wake opportunities | 400 |
+| stayed in | 166 |
+| left on its own | 234 |
+| ends of those walks | BUDGET_EXHAUSTED 1, ENDED_BY_CHOICE 233 |
+| of which empty returns | 234 |
+| different sequences of places | 166 |
+| different places seen | 19 in 3 environments (m1, m2, m3) |
+| requests carrying a query | 0 |
+
+| opportunities | walks | mean observations per walk | places seen for the first time |
+|---|---|---|---|
+| 1 to 100 | 60 | 3.87 | 19 |
+| 101 to 200 | 61 | 3.34 | 0 |
+| 201 to 300 | 63 | 3.4 | 0 |
+| 301 to 400 | 50 | 3.18 | 0 |
+
+The same walker leaves again and again without being rebuilt. A place it has seen before counts as dull, and dull observations raise the chance to stop. In this run a walk had 3.87 observations on average in the first quarter and 3.18 in the last, and 0 places were new to it after the first quarter. This is one seeded run in a static world. It shows nothing about interest over a long time or about a rhythm in real time: the wake opportunities come from the host, and the chance to leave at one is a fixed number in this implementation.
+
 ## B. A local walk, not a redraw
 
 Same four places, same start A, same content, same budget. Only the links of A differ. Counts of the place reached by the first local move, 2000 runs per cell (50 for the first-link program).
@@ -55,9 +79,9 @@ No coverage is promised. With epsilon 1/10 and three candidates of which one has
 
 ## D. Selective interest (rule plugin, a script)
 
-One chain of places with fixed relations and costs. The walker reads a first sheet, then a second one whose text is varied. 400 paired seeds per cell.
+One chain of places with fixed relations and costs. The walker reads a first sheet, then a second one whose text is varied. Same start, same budget and 400 paired seeds in every cell; the third condition turns off nothing but the script's memory of what it read.
 
-| condition | text of the second sheet | mean looks at it | question formed % | local moves from it that went to the explaining place % | posted the question % |
+| condition | text of the second sheet | looks it wanted to give it (mean) | question formed % | local moves from it that went to the explaining place % | posted the question % |
 |---|---|---|---|---|---|
 | interest and memory | original | 1 | 0 | 53.8 | 0 |
 | interest and memory | paraphrase | 1 | 0 | 53.8 | 0 |
@@ -67,12 +91,12 @@ One chain of places with fixed relations and costs. The walker reads a first she
 | interest off | paraphrase | 1 | 0 | 53.8 | 0 |
 | interest off | contradiction | 1 | 0 | 53.8 | 0 |
 | interest off | noise | 1 | 0 | 53.8 | 0 |
-| memory off | original | 1 | 0 | 49.8 | 0 |
-| memory off | paraphrase | 1 | 0 | 49.8 | 0 |
-| memory off | contradiction | 1 | 0 | 49.8 | 0 |
-| memory off | noise | 1 | 0 | 49.8 | 0 |
+| memory of facts off | original | 1 | 0 | 53.8 | 0 |
+| memory of facts off | paraphrase | 1 | 0 | 53.8 | 0 |
+| memory of facts off | contradiction | 1 | 0 | 53.8 | 0 |
+| memory of facts off | noise | 1 | 0 | 53.8 | 0 |
 
-The script reacts to the contradiction and to nothing else, and only when it remembers the first sheet. A change of wording and added noise of the same length leave it unmoved. This shows the plumbing from observation to dwell, question, choice and speech. Whether a model shows selective interest has to be measured with a model.
+The looks are a count the walker keeps of how long it wanted to stay; the place is read once, and no time passes. The script reacts to the contradiction and to nothing else, and only when it remembers the first sheet. A change of wording and added noise of the same length leave it unmoved. This shows the plumbing from observation to dwell, question, choice and speech. Whether a model shows selective interest has to be measured with a model.
 
 ## E. Boundaries of what is visible
 
@@ -98,18 +122,20 @@ The Python client gives the same answers for the same responses (`node scripts/i
 
 Start at the street print, same budget and same empty memory in every cell, 300 seeds per cell. The engineer's report is linked from nowhere; only an answer can point to it. Percentages of runs.
 
-| board | what comes back | question formed | asked | kept silent for lack of permission | saw an answer | looked at its thread again | went to the report | normal end | mean reads | messages the board received |
-|---|---|---|---|---|---|---|---|---|---|---|
-| may post | answer with a new source | 15 | 11.7 | 0 | 11 | 11 | 9.3 | 100 | 7.21 | 35 |
-| may post | answer without one | 15 | 11.7 | 0 | 11 | 11 | 0 | 100 | 6.9 | 35 |
-| may post | no answer | 15 | 11.7 | 0 | 0 | 11 | 0 | 100 | 7.12 | 35 |
-| may not post | answer with a new source | 15 | 0 | 11.7 | 0 | 0 | 0 | 100 | 7.12 | 0 |
-| may not post | answer without one | 15 | 0 | 11.7 | 0 | 0 | 0 | 100 | 7.12 | 0 |
-| may not post | no answer | 15 | 0 | 11.7 | 0 | 0 | 0 | 100 | 7.12 | 0 |
+| board | what comes back | question formed | asked | kept silent for lack of permission | saw an answer | looked at its thread again | went to the report | a second question formed | asked a second one | normal end | mean reads | messages the board received |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| may post | answer with a new source | 15 | 11.7 | 0 | 11 | 11 | 9 | 9 | 7.7 | 100 | 7.36 | 58 |
+| may post | answer without one | 15 | 11.7 | 0 | 11 | 11 | 0 | 2.7 | 2 | 100 | 6.96 | 41 |
+| may post | no answer | 15 | 11.7 | 0 | 0 | 11 | 0 | 1 | 0.7 | 100 | 7.09 | 37 |
+| may not post | answer with a new source | 15 | 0 | 11.7 | 0 | 0 | 0 | 5.3 | 0 | 100 | 6.89 | 0 |
+| may not post | answer without one | 15 | 0 | 11.7 | 0 | 0 | 0 | 5.3 | 0 | 100 | 6.89 | 0 |
+| may not post | no answer | 15 | 0 | 11.7 | 0 | 0 | 0 | 5.3 | 0 | 100 | 6.89 | 0 |
 
-## G. One walker's public link and another walker's later path
+The script carries one question at a time. Once a question was answered, refused or given up, the next one can form in the same walk; a question that was asked is not asked again. The world holds two such contradictions.
 
-Two isolated copies of the world. In one of them a walker publishes one permitted relation: m3/recording-quay related m2/report-river-1930, published by one walker in one copy only. A second walker with empty memory and no interest plugin then enters m3, 500 seeds per copy.
+## G. A public link and a later walker's path
+
+Two isolated copies of the world. In one of them one permitted relation is added: m3/recording-quay related m2/report-river-1930. It is planted by the experiment, in one copy only; no walker decided to publish it. A walker with empty memory and no interest plugin then enters m3, 500 seeds per copy.
 
 | copy | places reachable from the entry | report reachable | walks that actually went there |
 |---|---|---|---|
@@ -117,7 +143,7 @@ Two isolated copies of the world. In one of them a walker publishes one permitte
 | with the link | 20 | true | 79 |
 | link withdrawn, new walker | 19 | false | 0 |
 
-Reachable and visited are reported apart. A walker that went there while the link existed still has the place in its own memory after the link is withdrawn: true.
+Reachable and visited are reported apart. A walker that went there while the link existed still has the place in its own memory after the link is withdrawn: true. This shows that a change in the environment changes where later walkers go. It does not show a walker contributing a link on its own; that has not been run.
 
 ## Comparison programs
 
@@ -126,7 +152,7 @@ Same corpus (m1, m2, m3), same start, same budget of 12 reads, 300 runs each.
 | program | left without an instruction | distinct paths | distinct places | mean stops per run, repeats counted | note |
 |---|---|---|---|---|---|
 | reference walker, no interest plugin | 300 | 249 | 19 | 6.05 | leaves on its own; a local move goes to one of the exits of the current place, and it may also go back or enter elsewhere |
-| reference walker, rule plugin | 300 | 251 | 21 | 6.22 | as above, biased by a script |
+| reference walker, rule plugin | 300 | 251 | 22 | 6.23 | as above, biased by a script |
 | waits for dispatch | 0 | 0 | 0 | 0 | never leaves without an instruction |
 | independent sampling of the whole market | 300 | 300 | 20 | 12 | many places, but where it stands has no effect on where it goes |
 | always the first link | 300 | 1 | 4 | 12 | one path, every time |
@@ -137,12 +163,17 @@ Share of steps that went to a place the previous place linked to: reference walk
 
 |  | count |
 |---|---|
-| wake opportunities | 8700 |
-| self-initiated departures | 8579 |
-| normal ends | 8579 |
+| wake opportunities | 9100 |
+| of these, the decision to leave was the walker's (experiment A) | 700 |
+| self-initiated departures among those | 413 |
+| opportunities at which the experiment fixed the departure (D, E, F, G) | 8400 |
+| walks in all | 8813 |
+| normal ends | 8813 |
 | failures | 0 |
 | walks in which a question first formed on the way | 670 |
-| messages sent by walkers | 505 |
-| answers walkers saw | 66 |
-| reads spent | 40013 |
-| messages received by environments | 505 |
+| messages sent by walkers | 536 |
+| answers walkers saw | 93 |
+| reads spent | 42442 |
+| messages received by environments | 536 |
+
+A rate of self-initiated departure can only be read from the opportunities at which the decision was the walker's. Where an experiment sets the chance to leave to 1 in order to look at something else, the departure is part of the setup.

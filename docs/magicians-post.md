@@ -1,12 +1,12 @@
 # First post for the discussion thread
 
-Category: ERCs. Title and body follow.
+Category: ERCs. Title and body follow. Posted on 2026-12-24 under the title "Draft ERC: Agent Random Walk - self-initiated random walks by agents, with query-free entry and local navigation across open information environments", and retitled when the number was assigned. The text below is the post as it stands, and its figures are those of version 0.2.0.
 
 ---
 
 **Title**
 
-Draft ERC: Agent Random Walk - self-initiated random walks by agents, with query-free entry and local navigation across open information environments
+ERC-8584: Agent Random Walk
 
 **Body**
 
@@ -56,7 +56,7 @@ Repository: https://github.com/garyyang-finchip/agent-random-walk
 - An entry resolver with a replaceable controller, with tests for change, suspension, handover and retirement.
 - Two reading clients written independently, in JavaScript and Python. On a local chain with two resolvers, four environments and six deliberately broken or withdrawn entries they returned identical results for 101 reads in 11 phases.
 - A reference walker that needs no model, with a replaceable interest plugin.
-- 63 test vectors, and controlled experiments that separate a local walk from a redraw of the whole environment and from always taking the first link.
+- 71 test vectors, and controlled experiments that separate a local walk from a redraw of the whole environment and from always taking the first link.
 - Two demonstrations with their inputs, actual results and controls. The second (a question that only comes up on the way) has so far been run with a rule script in place of a model, and is labelled as such.
 
 ## Points on which review is most useful
@@ -67,4 +67,4 @@ Repository: https://github.com/garyyang-finchip/agent-random-walk
 4. Whether one mandatory transport is acceptable in an ERC, and what a second transport would have to preserve.
 5. Whether the boundary between an interest and an assigned objective (section 3.6) is drawn where implementers can apply it.
 
-Pull request: to be added after filing.
+Pull request: https://github.com/ethereum/ERCs/pull/2422

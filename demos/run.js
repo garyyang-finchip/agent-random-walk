@@ -166,14 +166,16 @@ async function demoB() {
   };
   const record = { inputs, runsPerCondition: N, conditions: {}, example: null };
   for (const [label, c] of Object.entries(conditions)) {
-    const k = { sawOneSheet: 0, question: 0, asked: 0, silenced: 0, answered: 0, wentToReport: 0, neverAsked: 0, normalEnds: 0, postsReceived: 0 };
+    const k = { sawOneSheet: 0, question: 0, secondQuestion: 0, asked: 0, askedTwice: 0, silenced: 0, answered: 0, wentToReport: 0, neverAsked: 0, normalEnds: 0, postsReceived: 0 };
     for (let seed = 1; seed <= N; seed++) {
       const x = await runB({ seed, interest, ...c });
       const names = x.r.trail.map(L.short);
       if (names.includes("map-1908") || names.includes("map-1931")) k.sawOneSheet += 1;
       if (x.r.firstQuestionAt) k.question += 1;
+      if (x.r.questions.length > 1) k.secondQuestion += 1;
       if (x.r.spoke) k.asked += 1;
       else k.neverAsked += 1;
+      if (x.r.spoke > 1) k.askedTwice += 1;
       if (x.r.silenced) k.silenced += 1;
       if (x.sawAnswer) k.answered += 1;
       if (names.includes("report-river-1930")) k.wentToReport += 1;
@@ -188,6 +190,7 @@ async function demoB() {
           seed,
           seedNote: "the first seed, counting from 1, in which a question formed, was asked, was answered and the walker then went to the report",
           questionFirstAppeared: { atObservation: q.observation, place: name(q.place), text: x.r.question },
+          furtherQuestions: x.r.questions.slice(1).map((f) => ({ atObservation: f.observation, place: name(f.place), text: f.text })),
           candidateSetAtTheThread: { beforeTheAnswer: x.threadViews.before.map(name), afterTheAnswer: after, added: after ? after.filter((p) => !x.threadViews.before.map(name).includes(p)) : null },
           trail: x.r.trail.map(name),
           end: x.r.end,
@@ -296,7 +299,7 @@ function md(A, B) {
   out.push("");
   out.push("## B. A question that only comes up on the way");
   out.push("");
-  out.push("Inputs: the same world; the walker starts at the query-free entry of m1; no assigned objective and no reward; " + B.inputs.whatIsNotInTheInputs + ". The street print in m1 names its source, a survey sheet in m2. The print and the 1908 sheet give one name for a grid square; the 1931 sheet and a field recording in m3 give another. A notice board in m2 may be asked whether visitors may post. The engineer's report that explains the change is linked from nowhere.");
+  out.push("Inputs: the same world; the walker starts at the query-free entry of m1; no assigned objective and no reward; " + B.inputs.whatIsNotInTheInputs + ". The street print in m1 names its source, a survey sheet in m2. The print and the 1908 sheet give one name for a grid square; the 1931 sheet and a field recording in m3 give another. The two sheets also differ on the square next to it. A notice board in m2 may be asked whether visitors may post. The engineer's report that explains the change is linked from nowhere.");
   out.push("");
   out.push("**How to read this section.** The runs below use the `rule` plugin. It is a script that compares lines of the form `Grid ...: value` across places. They show that the walker's state transitions work: a contradiction met on the way becomes a question, the question is asked only where that is permitted, an answer changes the set of places to choose from, and the choice stays a draw. They are not evidence that a model became curious on its own.");
   out.push("");
@@ -308,10 +311,12 @@ function md(A, B) {
   out.push("");
   out.push("### Three conditions, " + B.runsPerCondition + " seeds each (seeds 1 to " + B.runsPerCondition + ", percentages of runs)");
   out.push("");
-  out.push(rows(["condition", "reached a survey sheet", "question formed", "asked", "silent for lack of permission", "never asked", "saw an answer", "went to the report", "normal end", "messages the board received"],
-    Object.entries(B.conditions).map(([label, k]) => [label, pct(k.sawOneSheet, B.runsPerCondition), pct(k.question, B.runsPerCondition), pct(k.asked, B.runsPerCondition), pct(k.silenced, B.runsPerCondition), pct(k.neverAsked, B.runsPerCondition), pct(k.answered, B.runsPerCondition), pct(k.wentToReport, B.runsPerCondition), pct(k.normalEnds, B.runsPerCondition), k.postsReceived])));
+  out.push(rows(["condition", "reached a survey sheet", "question formed", "asked", "silent for lack of permission", "never asked", "saw an answer", "went to the report", "a second question formed", "asked a second one", "normal end", "messages the board received"],
+    Object.entries(B.conditions).map(([label, k]) => [label, pct(k.sawOneSheet, B.runsPerCondition), pct(k.question, B.runsPerCondition), pct(k.asked, B.runsPerCondition), pct(k.silenced, B.runsPerCondition), pct(k.neverAsked, B.runsPerCondition), pct(k.answered, B.runsPerCondition), pct(k.wentToReport, B.runsPerCondition), pct(k.secondQuestion, B.runsPerCondition), pct(k.askedTwice, B.runsPerCondition), pct(k.normalEnds, B.runsPerCondition), k.postsReceived])));
   out.push("");
   out.push("The first control (an answer that names no source) tests whether the exchange brings a new way: nobody reaches the report. The second (posting not permitted, sheets and all other paths unchanged) tests whether the walker goes on quietly: it sends nothing and still ends normally. In every condition most walks never ask.");
+  out.push("");
+  out.push("The two sheets differ on a second grid square as well. The script carries one question at a time: once the first was answered, refused or given up, a second can form, and a question that was asked is not asked again.");
   out.push("");
   const e = B.example;
   out.push("### One run in full");
@@ -319,6 +324,7 @@ function md(A, B) {
   out.push("Seed " + e.seed + " (" + e.seedNote + ").");
   out.push("");
   out.push("- The question first appeared at observation " + e.questionFirstAppeared.atObservation + ", at " + e.questionFirstAppeared.place + ". It was not in the inputs.");
+  for (const f of e.furtherQuestions || []) out.push("- A further question formed at observation " + f.atObservation + ", at " + f.place + ", after the first had been dealt with.");
   out.push("- Candidate set at the walker's thread before the answer: " + e.candidateSetAtTheThread.beforeTheAnswer.join(", ") + ". After the answer: " + (e.candidateSetAtTheThread.afterTheAnswer || []).join(", ") + ". The answer added: " + (e.candidateSetAtTheThread.added || []).join(", ") + ".");
   out.push("- Path: " + e.trail.join(" > ") + ".");
   out.push("- End: " + e.end.end + ", reads used " + e.reads + " of " + B.inputs.policy.budget + ".");

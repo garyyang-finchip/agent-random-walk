@@ -11,11 +11,11 @@ Agent Random Walk (ARW) is a draft ERC with two sides.
 
 Either side can be implemented alone. Only the entry of an environment is onchain. A walker needs no account, no registration and no transaction, and publishes nothing about its walks.
 
-**Status.** Draft, version 0.1.1. No ERC number has been assigned; `9999` is a placeholder.
+**Status.** Draft, version 0.2.0. The editors assigned the number 8584 in the pull request. Changes between versions are in [`CHANGELOG.md`](CHANGELOG.md).
 
-- **Specification:** [`ERCS/erc-9999.md`](ERCS/erc-9999.md)
-- **Discussion:** [Ethereum Magicians thread](https://ethereum-magicians.org/t/draft-erc-agent-random-walk-self-initiated-random-walks-by-agents-with-query-free-entry-and-local-navigation-across-open-information-environments/30945)
-- **Filing:** fork branch `add-erc-agent-random-walk` of `ethereum/ERCs`; pull request to follow
+- **Specification:** [`ERCS/erc-8584.md`](ERCS/erc-8584.md)
+- **Discussion:** [Ethereum Magicians thread](https://ethereum-magicians.org/t/erc-8584-agent-random-walk/30945)
+- **Filing:** [ethereum/ERCs pull request 2422](https://github.com/ethereum/ERCs/pull/2422), from the fork branch `add-erc-agent-random-walk`
 - **Requires:** ERC-165
 
 ## The requirements in short
@@ -52,22 +52,24 @@ npm run package          # the package for a pull request to ethereum/ERCs
 
 `npm run all` runs everything in that order. Compiling uses the solc-js build that npm installs; no compiler is downloaded.
 
+`npm run package` writes the 32 files of the pull request into `ercs-pr-package/`. The reference files of `lib/`, `clients/` and `walker/` that the specification refers to go into one directory there, and the JavaScript ones carry the extension `.cjs`. They are CommonJS modules, and their contents are those of the files here apart from the lines that name another file.
+
 To let the reference walker out against published entries:
 
 ```
 node walker/cli.js --rpc <chainId>=<JSON-RPC URL> --entry <chainId>:<resolver>:<environmentId> --ticks 3
 ```
 
-Each tick is a wake opportunity without content. The walker decides whether to go. This command gives it no way to speak, so it only reads.
+Each tick is a wake opportunity without content. The walker decides whether to go. This command gives it no way to speak, so it only reads. Its budget counts logical reads, one for an entry and one for a place, however many requests one read takes, and it starts no read the budget does not cover.
 
 ## What is in this repository
 
 | Path | Contents |
 |---|---|
-| `ERCS/erc-9999.md` | the specification |
-| `assets/erc-9999/contracts/` | `IARWEntryResolver`, `IARWEntryManager` and the reference `ARWEntryResolver` |
-| `assets/erc-9999/schemas/` | JSON Schemas of the descriptor, the entry response and the place response |
-| `assets/erc-9999/vectors/arw-vectors.json` | 63 test vectors: the 39 review fixtures of round 2 carried over, plus ABI, reference, template and descriptor cases |
+| `ERCS/erc-8584.md` | the specification |
+| `assets/erc-8584/contracts/` | `IARWEntryResolver`, `IARWEntryManager` and the reference `ARWEntryResolver` |
+| `assets/erc-8584/schemas/` | JSON Schemas of the descriptor, the entry response and the place response |
+| `assets/erc-8584/vectors/arw-vectors.json` | 71 test vectors: the 39 review fixtures of round 2 carried over, plus ABI, reference, template, descriptor and entry-batch cases |
 | `lib/` | the rules two clients have to share: references, conclusions about exits, eligibility of actions, records of a run, and the reference rule for local selection in exact arithmetic |
 | `clients/js/`, `clients/py/` | two reading clients written independently of each other |
 | `walker/` | the reference walker; it needs no model. Interest plugins: `none`, `rule` (a script), `external` (any program behind a command) |
@@ -82,12 +84,13 @@ Each tick is a wake opportunity without content. The walker decides whether to g
 
 ## What has been run, and what has not
 
-- `npm test`: 184 tests pass.
-- Vectors: all 39 review fixtures pass as they were handed over, and all 63 formal vectors pass in JavaScript. The Python client passes the 33 that concern a reading client.
+- `npm test`: 201 tests pass.
+- Vectors: all 39 review fixtures pass as they were handed over, and all 71 formal vectors pass in JavaScript. The Python client passes the 33 that concern a reading client.
 - `npm run interop`: on a local chain with two resolvers, four environments and six deliberately broken or withdrawn entries, the JavaScript client and the Python client returned identical results for 101 reads in 11 phases, including an update, a suspension, a handover of control, a retirement, an altered descriptor, a temporary failure and a withdrawn permission.
-- Experiments and demonstrations: see [`docs/experiments.md`](docs/experiments.md) and [`docs/demonstrations.md`](docs/demonstrations.md). Both files are generated from the runs.
+- Experiments and demonstrations: see [`docs/experiments.md`](docs/experiments.md) and [`docs/demonstrations.md`](docs/demonstrations.md). Both files are generated from the runs. Experiment A includes one walker that keeps one memory over 400 wake opportunities.
 - **Demonstration B has not been run with a model.** It was run with the `rule` plugin, which is a script. That shows the walker's state transitions (a contradiction becomes a question, the question is asked only where permitted, an answer changes the candidate set, the choice stays a draw). It is not evidence that a model became curious on its own. To make the run with a model, see below.
 - **Sepolia**: not yet deployed. The script has been rehearsed on a local chain that uses Sepolia's chain id; see [`docs/sepolia-runbook.md`](docs/sepolia-runbook.md).
+- **Not shown yet.** Everything above runs in simulated environments. No model has stood behind the walker. No walker has published a link on its own; experiment G plants the link. No two independently run agents have met, and no real market has been walked. What the runs support so far is a walker that leaves on its own, takes local random steps and stops on its own in controlled environments, and whose path an exchange can change.
 
 ## Putting a model behind the walker
 

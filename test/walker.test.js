@@ -13,6 +13,16 @@ function startAt(place) {
   return m;
 }
 
+// Replaces what the entry of m1 offers, and how it says it covers the view.
+function setEntry(s, coverage, places) {
+  const url = s.host.world.bases.m1 + "/entry.json";
+  const doc = JSON.parse(s.host.files.get(url).toString("utf8"));
+  doc.places = places;
+  doc.view.coverage = coverage;
+  if (coverage === "page") Object.assign(doc.view, { fromStart: true, next: "not-there.json" });
+  s.host.files.set(url, Buffer.from(JSON.stringify(doc), "utf8"));
+}
+
 describe("W1 self-initiated departure", function () {
   it("leaves on its own when nothing asks it to, and may also stay in", async function () {
     let left = 0;
@@ -220,6 +230,75 @@ describe("W4 self-determined ending", function () {
       if (r.reads < 6 && r.end.end === "ENDED_BY_CHOICE") under += 1;
     }
     expect(under).to.be.greaterThan(0);
+  });
+
+  it("starts no read it cannot pay for, also after a place refused it", async function () {
+    // The entry offers one place and that place refuses. With a budget of two
+    // reads the walker has spent both and must not read the entry again.
+    const s = L.setup();
+    setEntry(s, "complete", [{ localId: "front" }]);
+    s.host.force(s.host.urlOfPlace("m1", "front"), 403);
+    const r = await L.makeWalker(s, { seed: 2, policy: { goProbability: 1, budget: 2 } }).run();
+    expect(r.reads).to.equal(2);
+    expect(r.end).to.deep.equal({ end: "BUDGET_EXHAUSTED", normal: true, emptyReturn: false });
+    expect(r.journal.filter((j) => j.kind === "enter").length).to.equal(1);
+    expect(r.journal.filter((j) => j.kind === "blocked").length).to.equal(1);
+    expect(r.journal.filter((j) => j.kind === "budget").length).to.equal(1);
+
+    // The same holds whatever the budget, the seed and the number of places that refuse.
+    for (let budget = 1; budget <= 6; budget++) {
+      for (let seed = 1; seed <= 40; seed++) {
+        const h = L.setup();
+        for (const id of ["front", "sample-harbor", "skill-colorize"]) h.host.force(h.host.urlOfPlace("m1", id), 403);
+        const x = await L.makeWalker(h, { seed, policy: { goProbability: 1, budget } }).run();
+        expect(x.reads, "budget " + budget + ", seed " + seed).to.be.at.most(budget);
+      }
+    }
+  });
+
+  it("tells an entry that offers nothing from one that shows nothing or whose places it removed itself", async function () {
+    const run = async (coverage, places, exclude = []) => {
+      const s = L.setup();
+      setEntry(s, coverage, places);
+      const ex = exclude.map((id) => L.placeKey({ env: s.env.m1, localId: id }));
+      return L.makeWalker(s, { seed: 2, policy: { goProbability: 1, exclude: ex } }).run();
+    };
+    // complete and empty: the entry offers nothing
+    let r = await run("complete", []);
+    expect(r.end).to.deep.equal({ end: "NO_VISIBLE_EXITS", normal: true, emptyReturn: false });
+    expect(r.entryView).to.include({ reason: "NOTHING_OFFERED", complete: true, offered: 0 });
+    // empty, but only part of the view: nothing follows about what else there is
+    for (const coverage of ["sample", "truncated", "page"]) {
+      r = await run(coverage, []);
+      expect(r.end, coverage).to.deep.equal({ end: "ENDED_BY_CHOICE", normal: true, emptyReturn: false });
+      expect(r.entryView, coverage).to.include({ reason: "VIEW_INCOMPLETE", complete: false, offered: 0, coverage });
+    }
+    // a place was offered and the walker's own constraint removed it
+    r = await run("complete", [{ localId: "front" }], ["front"]);
+    expect(r.end).to.deep.equal({ end: "ENDED_BY_CHOICE", normal: true, emptyReturn: false });
+    expect(r.entryView).to.include({ reason: "ALL_REMOVED_BY_WALKER", complete: true, offered: 1, removedByWalker: 1 });
+    // none of these is a failed start, and each cost one read
+    expect(r.reads).to.equal(1);
+    expect(r.observations).to.equal(0);
+  });
+
+  it("keeps walking as one walker with one memory over many wake opportunities", async function () {
+    const s = L.setup();
+    const w = L.makeWalker(s, { seed: 37, talk: false });
+    let left = 0;
+    const paths = new Set();
+    for (let tick = 1; tick <= 120; tick++) {
+      const r = await w.run();
+      if (!r.departed) continue;
+      left += 1;
+      expect(r.reads).to.be.at.most(r.budget);
+      expect(r.end.normal).to.equal(true);
+      paths.add(r.trail.join(">"));
+    }
+    expect(left).to.be.within(40, 100); // it neither always leaves nor never
+    expect(w.memory.walks).to.equal(left);
+    expect(paths.size).to.be.greaterThan(20);
+    expect(Object.keys(w.memory.visits).length).to.be.greaterThan(8);
   });
 
   it("ends normally when work interrupts it", async function () {

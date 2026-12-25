@@ -1,5 +1,5 @@
 // Runs the review fixtures of round 2 as they were handed over, and the
-// formal vectors derived from them (assets/erc-9999/vectors/arw-vectors.json).
+// formal vectors derived from them (assets/erc-8584/vectors/arw-vectors.json).
 const { expect } = require("chai");
 const fs = require("fs");
 const path = require("path");
@@ -12,7 +12,7 @@ const { ArwClient, decodeResolve, expandPlaceTemplate, normalizeEnv, envKey, con
 
 const root = path.join(__dirname, "..");
 const r2 = JSON.parse(fs.readFileSync(path.join(root, "test/fixtures/ARW-R2-Vectors.json"), "utf8"));
-const formal = JSON.parse(fs.readFileSync(path.join(root, "assets/erc-9999/vectors/arw-vectors.json"), "utf8"));
+const formal = JSON.parse(fs.readFileSync(path.join(root, "assets/erc-8584/vectors/arw-vectors.json"), "utf8"));
 
 function selection(links, excluded, interest, epsilon, draws) {
   const cs = candidateSet(links, excluded);
@@ -105,6 +105,15 @@ describe("formal vectors (" + formal.cases.length + " cases, fields of the speci
         case "end":
           expect(rules.classifyEnd(i)).to.deep.equal(x);
           break;
+        case "entry-batch": {
+          // completeness is judged as for a list of exits
+          const complete = rules.concludeExits(i.pages.map((p) => ({ view: p.view, links: [] }))).complete;
+          const places = [...new Set(i.pages.flatMap((p) => p.places.map((r) => r.localId)))];
+          const r = rules.entryOutcome({ complete, places, excluded: i.excluded });
+          const end = r.stop === null ? null : rules.classifyEnd({ opened: true, observations: 0, discovery: false, contact: false, reward: 0, stop: r.stop }).end;
+          expect({ complete, offered: places.length, outcome: r.outcome, end }).to.deep.equal(x);
+          break;
+        }
         case "local-selection": {
           const s = selection(i.links, i.excluded, i.interest, i.epsilon, i.draws);
           expect(s.candidates).to.deep.equal(x.candidates);

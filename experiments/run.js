@@ -30,11 +30,29 @@ const tally = (o, k) => ((o[k] = (o[k] || 0) + 1), o);
 const pct = (a, b) => (b ? Math.round((1000 * a) / b) / 10 : 0);
 const mean = (xs) => (xs.length ? Math.round((100 * xs.reduce((a, b) => a + b, 0)) / xs.length) / 100 : 0);
 
-const totals = { wakeOpportunities: 0, departures: 0, normalEnds: 0, failures: 0, questions: 0, posts: 0, repliesSeen: 0, reads: 0, postsReceived: 0 };
-function account(r, host) {
+// `own` says whether the decision to leave was left to the walker. Where an
+// experiment sets the chance to leave to 1, a departure shows nothing about
+// self-initiated starts and is counted apart.
+const totals = {
+  wakeOpportunities: 0,
+  decisionLeftToTheWalker: { opportunities: 0, departures: 0 },
+  departureFixedByTheExperiment: 0,
+  departures: 0,
+  normalEnds: 0,
+  failures: 0,
+  questions: 0,
+  posts: 0,
+  repliesSeen: 0,
+  reads: 0,
+  postsReceived: 0,
+};
+function account(r, host, own = false) {
   totals.wakeOpportunities += 1;
+  if (own) totals.decisionLeftToTheWalker.opportunities += 1;
+  else totals.departureFixedByTheExperiment += 1;
   if (!r.departed) return;
   totals.departures += 1;
+  if (own) totals.decisionLeftToTheWalker.departures += 1;
   if (r.end.normal) totals.normalEnds += 1;
   else totals.failures += 1;
   if (r.firstQuestionAt) totals.questions += 1;
@@ -51,7 +69,7 @@ async function experimentA() {
   for (let seed = 1; seed <= N; seed++) {
     const s = L.setup();
     const r = await L.makeWalker(s, { seed }).run();
-    account(r, s.host);
+    account(r, s.host, true);
     tally(out.walk.outcomes, r.wake.outcome);
     if (r.departed) {
       tally(out.walk.ends, r.end.end);
@@ -69,6 +87,48 @@ async function experimentA() {
     if (r.wake.outcome === "STARTED_WITHOUT_ASSIGNED_GOAL") out.hiddenTask.reportedAsWalks += 1;
   }
   out.waitForDispatch = L.waitForDispatch({ ticks: N });
+
+  // One walker and one memory over many opportunities. Nothing is rebuilt
+  // between walks: what it saw on earlier walks is still in its memory.
+  const long = { seed: 37, ticks: 400, stayedIn: 0, left: 0, ends: {}, emptyReturns: 0 };
+  const s = L.setup();
+  const w = L.makeWalker(s, { seed: long.seed, talk: false });
+  const name = L.namer(s.host);
+  const sequences = new Set();
+  const environments = new Set();
+  const quarters = [0, 1, 2, 3].map(() => ({ opportunities: 0, walks: 0, observations: 0, firstVisits: 0 }));
+  let known = 0;
+  for (let tick = 1; tick <= long.ticks; tick++) {
+    const q = quarters[Math.min(3, Math.floor(((tick - 1) * 4) / long.ticks))];
+    q.opportunities += 1;
+    const r = await w.run();
+    account(r, null, true);
+    if (!r.departed) {
+      long.stayedIn += 1;
+      continue;
+    }
+    long.left += 1;
+    q.walks += 1;
+    q.observations += r.observations;
+    tally(long.ends, r.end.end);
+    if (r.end.emptyReturn) long.emptyReturns += 1;
+    sequences.add(JSON.stringify(r.trail));
+    for (const k of r.trail) environments.add(name(k).split("/")[0]);
+    const now = Object.keys(w.memory.visits).length;
+    q.firstVisits += now - known;
+    known = now;
+  }
+  long.distinctSequencesOfPlaces = sequences.size;
+  long.distinctPlaces = known;
+  long.environments = [...environments].sort();
+  long.quarters = quarters.map((q) => ({
+    opportunities: q.opportunities,
+    walks: q.walks,
+    meanObservationsPerWalk: q.walks ? Math.round((100 * q.observations) / q.walks) / 100 : 0,
+    placesSeenForTheFirstTime: q.firstVisits,
+  }));
+  long.requestsCarryingAQuery = s.host.log.filter((x) => x.url.includes("?")).length;
+  out.oneWalker = long;
   return out;
 }
 
@@ -154,15 +214,17 @@ async function experimentD() {
     contradiction,
     noise: pad("Sheet two\nLegend: scale bar", contradiction.length - 1) + "\n",
   };
+  // Same start and same budget in every condition. The third one turns off
+  // nothing but the plugin's memory of what it read.
   const conditions = {
-    "interest and memory": { interest: () => L.rule(), start: "xstart" },
-    "interest off": { interest: () => L.none(), start: "xstart" },
-    "memory off": { interest: () => L.rule(), start: "xv" },
+    "interest and memory": { interest: () => L.rule() },
+    "interest off": { interest: () => L.none() },
+    "memory of facts off": { interest: () => L.rule({ remember: 0 }) },
   };
   const out = { runs: N, plugin: "rule (a script, not a model)", cells: [] };
   for (const [cname, cond] of Object.entries(conditions)) {
     for (const [vname, text] of Object.entries(variants)) {
-      const looks = [];
+      const wanted = [];
       let question = 0;
       let moved = 0;
       let explain = 0;
@@ -184,11 +246,12 @@ async function experimentD() {
         p.interaction = [{ action: "post", at: { localId: "xboard" } }];
         s.host.putPlace("m4", "xv", p);
         s.host.setGrants("m4", "xboard", ["read", "post"]);
-        const budget = cond.start === "xstart" ? 3 : 2;
-        const r = await L.makeWalker(s, { seed, entries: [], memory: startAt(at(cond.start)), interest: cond.interest(), policy: { ...LOCAL_ONLY, budget, allowActions: ["read", "post"] } }).run();
+        const r = await L.makeWalker(s, { seed, entries: [], memory: startAt(at("xstart")), interest: cond.interest(), policy: { ...LOCAL_ONLY, budget: 3, allowActions: ["read", "post"] } }).run();
         account(r, s.host);
         const keyV = L.placeKey(at("xv"));
-        looks.push(r.dwell[keyV] || 0);
+        // How many looks the walker wanted to give the sheet. This is a count
+        // kept by the walker; the place is read once.
+        wanted.push(r.dwell[keyV] || 0);
         if (r.firstQuestionAt) question += 1;
         if (r.spoke) posted += 1;
         // local choices made at the second sheet, whatever else the walker did there
@@ -198,7 +261,7 @@ async function experimentD() {
           if (L.short(j.chosen) === "xexplain") explain += 1;
         }
       }
-      out.cells.push({ condition: cname, variant: vname, meanLooks: mean(looks), questionFormed: pct(question, N), wentToExplanation: pct(explain, moved), posted: pct(posted, N) });
+      out.cells.push({ condition: cname, variant: vname, meanLooksWanted: mean(wanted), questionFormed: pct(question, N), wentToExplanation: pct(explain, moved), posted: pct(posted, N) });
     }
   }
   return out;
@@ -243,7 +306,7 @@ async function experimentF() {
   const out = { runs: N, plugin: "rule (a script, not a model)", cells: [] };
   for (const permission of [true, false]) {
     for (const [rname, responder] of Object.entries(replies)) {
-      const c = { permission: permission ? "may post" : "may not post", reply: rname, question: 0, asked: 0, silenced: 0, refused: 0, answered: 0, lookedAgain: 0, visitedReport: 0, normal: 0, reads: [], postsReceived: 0 };
+      const c = { permission: permission ? "may post" : "may not post", reply: rname, question: 0, secondQuestion: 0, asked: 0, askedTwice: 0, silenced: 0, refused: 0, answered: 0, lookedAgain: 0, visitedReport: 0, normal: 0, reads: [], postsReceived: 0 };
       for (let seed = 1; seed <= N; seed++) {
         const s = L.setup({ responder });
         if (!permission) s.host.setGrants("m2", "board-placenames", ["read"]);
@@ -256,7 +319,9 @@ async function experimentF() {
         }).run();
         account(r, s.host);
         if (r.firstQuestionAt) c.question += 1;
+        if (r.questions.length > 1) c.secondQuestion += 1;
         if (r.spoke) c.asked += 1;
+        if (r.spoke > 1) c.askedTwice += 1;
         if (r.silenced) c.silenced += 1;
         if (r.refusals) c.refused += 1;
         if (r.repliesSeen) c.answered += 1;
@@ -302,7 +367,7 @@ async function reachFrom(s, start) {
 async function experimentG() {
   const N = 500;
   const publish = (s) =>
-    s.host.addLink("m3", "recording-quay", { rel: "related", to: { env: s.env.m2, localId: "report-river-1930" }, origin: "contributed", by: "walker-x" });
+    s.host.addLink("m3", "recording-quay", { rel: "related", to: { env: s.env.m2, localId: "report-river-1930" }, origin: "contributed", by: "experiment" });
   const isReport = (k) => L.short(k) === "report-river-1930";
   const runY = async (prepare) => {
     let visits = 0;
@@ -326,11 +391,12 @@ async function experimentG() {
   const withLink = await runY((s) => publish(s));
   const retracted = await runY((s) => {
     publish(s);
-    s.host.removeLink("m3", "recording-quay", (l) => l.by === "walker-x");
+    s.host.removeLink("m3", "recording-quay", (l) => l.by === "experiment");
   });
   const old = withLink.keptMemory;
   const out = {
-    relation: "m3/recording-quay related m2/report-river-1930, published by one walker in one copy only",
+    relation: "m3/recording-quay related m2/report-river-1930",
+    plantedBy: "the experiment, in one copy only; no walker decided to publish it",
     copyWithout: { ...without, keptMemory: undefined },
     copyWith: { ...withLink, keptMemory: undefined },
     afterRetraction: { ...retracted, keptMemory: undefined },
@@ -431,6 +497,28 @@ function md(result) {
   lines.push("");
   lines.push("Control with an assigned destination in the inputs of the run: " + kv(A.hiddenTask.outcomes) + "; recorded as walks: " + A.hiddenTask.reportedAsWalks + ". A program that waits for dispatch left " + A.waitForDispatch.departures + " times in " + A.waitForDispatch.wakeOpportunities + " opportunities.");
   lines.push("");
+  const O = A.oneWalker;
+  lines.push("### One walker, one memory");
+  lines.push("");
+  lines.push("The runs above build a new walker for every opportunity. Here one walker with one memory gets " + O.ticks + " opportunities in a row (seed " + O.seed + ", no interest plugin, nothing to talk to, nothing rebuilt between walks).");
+  lines.push("");
+  lines.push(rows(["", "count"], [
+    ["wake opportunities", O.ticks],
+    ["stayed in", O.stayedIn],
+    ["left on its own", O.left],
+    ["ends of those walks", kv(O.ends)],
+    ["of which empty returns", O.emptyReturns],
+    ["different sequences of places", O.distinctSequencesOfPlaces],
+    ["different places seen", O.distinctPlaces + " in " + O.environments.length + " environments (" + O.environments.join(", ") + ")"],
+    ["requests carrying a query", O.requestsCarryingAQuery],
+  ]));
+  lines.push("");
+  lines.push(rows(["opportunities", "walks", "mean observations per walk", "places seen for the first time"], O.quarters.map((q, i) => [(i * O.ticks) / 4 + 1 + " to " + ((i + 1) * O.ticks) / 4, q.walks, q.meanObservationsPerWalk, q.placesSeenForTheFirstTime])));
+  lines.push("");
+  const q0 = O.quarters[0];
+  const q3 = O.quarters[O.quarters.length - 1];
+  lines.push("The same walker leaves again and again without being rebuilt. A place it has seen before counts as dull, and dull observations raise the chance to stop. In this run a walk had " + q0.meanObservationsPerWalk + " observations on average in the first quarter and " + q3.meanObservationsPerWalk + " in the last, and " + (O.distinctPlaces - q0.placesSeenForTheFirstTime) + " places were new to it after the first quarter. This is one seeded run in a static world. It shows nothing about interest over a long time or about a rhythm in real time: the wake opportunities come from the host, and the chance to leave at one is a fixed number in this implementation.");
+  lines.push("");
   lines.push("## B. A local walk, not a redraw");
   lines.push("");
   lines.push("Same four places, same start A, same content, same budget. Only the links of A differ. Counts of the place reached by the first local move, " + B.runs + " runs per cell (50 for the first-link program).");
@@ -458,11 +546,11 @@ function md(result) {
   lines.push("");
   lines.push("## D. Selective interest (rule plugin, a script)");
   lines.push("");
-  lines.push("One chain of places with fixed relations and costs. The walker reads a first sheet, then a second one whose text is varied. " + D.runs + " paired seeds per cell.");
+  lines.push("One chain of places with fixed relations and costs. The walker reads a first sheet, then a second one whose text is varied. Same start, same budget and " + D.runs + " paired seeds in every cell; the third condition turns off nothing but the script's memory of what it read.");
   lines.push("");
-  lines.push(rows(["condition", "text of the second sheet", "mean looks at it", "question formed %", "local moves from it that went to the explaining place %", "posted the question %"], D.cells.map((c) => [c.condition, c.variant, c.meanLooks, c.questionFormed, c.wentToExplanation, c.posted])));
+  lines.push(rows(["condition", "text of the second sheet", "looks it wanted to give it (mean)", "question formed %", "local moves from it that went to the explaining place %", "posted the question %"], D.cells.map((c) => [c.condition, c.variant, c.meanLooksWanted, c.questionFormed, c.wentToExplanation, c.posted])));
   lines.push("");
-  lines.push("The script reacts to the contradiction and to nothing else, and only when it remembers the first sheet. A change of wording and added noise of the same length leave it unmoved. This shows the plumbing from observation to dwell, question, choice and speech. Whether a model shows selective interest has to be measured with a model.");
+  lines.push("The looks are a count the walker keeps of how long it wanted to stay; the place is read once, and no time passes. The script reacts to the contradiction and to nothing else, and only when it remembers the first sheet. A change of wording and added noise of the same length leave it unmoved. This shows the plumbing from observation to dwell, question, choice and speech. Whether a model shows selective interest has to be measured with a model.");
   lines.push("");
   lines.push("## E. Boundaries of what is visible");
   lines.push("");
@@ -474,12 +562,14 @@ function md(result) {
   lines.push("");
   lines.push("Start at the street print, same budget and same empty memory in every cell, " + F.runs + " seeds per cell. The engineer's report is linked from nowhere; only an answer can point to it. Percentages of runs.");
   lines.push("");
-  lines.push(rows(["board", "what comes back", "question formed", "asked", "kept silent for lack of permission", "saw an answer", "looked at its thread again", "went to the report", "normal end", "mean reads", "messages the board received"],
-    F.cells.map((c) => [c.permission, c.reply, pct(c.question, F.runs), pct(c.asked, F.runs), pct(c.silenced, F.runs), pct(c.answered, F.runs), pct(c.lookedAgain, F.runs), pct(c.visitedReport, F.runs), pct(c.normal, F.runs), c.meanReads, c.postsReceived])));
+  lines.push(rows(["board", "what comes back", "question formed", "asked", "kept silent for lack of permission", "saw an answer", "looked at its thread again", "went to the report", "a second question formed", "asked a second one", "normal end", "mean reads", "messages the board received"],
+    F.cells.map((c) => [c.permission, c.reply, pct(c.question, F.runs), pct(c.asked, F.runs), pct(c.silenced, F.runs), pct(c.answered, F.runs), pct(c.lookedAgain, F.runs), pct(c.visitedReport, F.runs), pct(c.secondQuestion, F.runs), pct(c.askedTwice, F.runs), pct(c.normal, F.runs), c.meanReads, c.postsReceived])));
   lines.push("");
-  lines.push("## G. One walker's public link and another walker's later path");
+  lines.push("The script carries one question at a time. Once a question was answered, refused or given up, the next one can form in the same walk; a question that was asked is not asked again. The world holds two such contradictions.");
   lines.push("");
-  lines.push("Two isolated copies of the world. In one of them a walker publishes one permitted relation: " + G.relation + ". A second walker with empty memory and no interest plugin then enters m3, " + G.copyWith.runs + " seeds per copy.");
+  lines.push("## G. A public link and a later walker's path");
+  lines.push("");
+  lines.push("Two isolated copies of the world. In one of them one permitted relation is added: " + G.relation + ". It is planted by " + G.plantedBy + ". A walker with empty memory and no interest plugin then enters m3, " + G.copyWith.runs + " seeds per copy.");
   lines.push("");
   lines.push(rows(["copy", "places reachable from the entry", "report reachable", "walks that actually went there"], [
     ["without the link", G.copyWithout.reachablePlaces, G.copyWithout.reportReachable, G.copyWithout.walksThatVisitedReport],
@@ -487,7 +577,7 @@ function md(result) {
     ["link withdrawn, new walker", G.afterRetraction.reachablePlaces, G.afterRetraction.reportReachable, G.afterRetraction.walksThatVisitedReport],
   ]));
   lines.push("");
-  lines.push("Reachable and visited are reported apart. A walker that went there while the link existed still has the place in its own memory after the link is withdrawn: " + G.earlierVisitor.stillKnowsThePlace + ".");
+  lines.push("Reachable and visited are reported apart. A walker that went there while the link existed still has the place in its own memory after the link is withdrawn: " + G.earlierVisitor.stillKnowsThePlace + ". This shows that a change in the environment changes where later walkers go. It does not show a walker contributing a link on its own; that has not been run.");
   lines.push("");
   lines.push("## Comparison programs");
   lines.push("");
@@ -501,7 +591,10 @@ function md(result) {
   lines.push("");
   lines.push(rows(["", "count"], [
     ["wake opportunities", result.totals.wakeOpportunities],
-    ["self-initiated departures", result.totals.departures],
+    ["of these, the decision to leave was the walker's (experiment A)", result.totals.decisionLeftToTheWalker.opportunities],
+    ["self-initiated departures among those", result.totals.decisionLeftToTheWalker.departures],
+    ["opportunities at which the experiment fixed the departure (D, E, F, G)", result.totals.departureFixedByTheExperiment],
+    ["walks in all", result.totals.departures],
     ["normal ends", result.totals.normalEnds],
     ["failures", result.totals.failures],
     ["walks in which a question first formed on the way", result.totals.questions],
@@ -510,6 +603,8 @@ function md(result) {
     ["reads spent", result.totals.reads],
     ["messages received by environments", result.totals.postsReceived],
   ]));
+  lines.push("");
+  lines.push("A rate of self-initiated departure can only be read from the opportunities at which the decision was the walker's. Where an experiment sets the chance to leave to 1 in order to look at something else, the departure is part of the setup.");
   lines.push("");
   return lines.join("\n");
 }

@@ -36,29 +36,35 @@
     "board open, answer names a new source": {
       "sawOneSheet": 246,
       "question": 120,
+      "secondQuestion": 66,
       "asked": 105,
+      "askedTwice": 59,
       "silenced": 0,
       "answered": 92,
-      "wentToReport": 63,
+      "wentToReport": 62,
       "neverAsked": 895,
       "normalEnds": 1000,
-      "postsReceived": 105
+      "postsReceived": 164
     },
     "board open, answer names no source": {
       "sawOneSheet": 246,
       "question": 120,
+      "secondQuestion": 13,
       "asked": 105,
+      "askedTwice": 12,
       "silenced": 0,
       "answered": 92,
       "wentToReport": 0,
       "neverAsked": 895,
       "normalEnds": 1000,
-      "postsReceived": 105
+      "postsReceived": 117
     },
     "posting not permitted": {
       "sawOneSheet": 246,
       "question": 120,
+      "secondQuestion": 49,
       "asked": 0,
+      "askedTwice": 0,
       "silenced": 105,
       "answered": 0,
       "wentToReport": 0,
@@ -68,13 +74,20 @@
     }
   },
   "example": {
-    "seed": 37,
+    "seed": 61,
     "seedNote": "the first seed, counting from 1, in which a question formed, was asked, was answered and the walker then went to the report",
     "questionFirstAppeared": {
-      "atObservation": 9,
-      "place": "m3/recording-quay",
-      "text": "\"Grid D4\" reads \"Willow Bank Road\" in one source (Sample print: a street of lantern shops beside a canal. Catalogued against the 1908 survey sheet.) and \"Quay Road\" in another (Field recording, 1934: winches and a night market on Quay Road.). Which is right, and why do they differ?"
+      "atObservation": 7,
+      "place": "m2/map-1931",
+      "text": "\"Grid D4\" reads \"Willow Bank Road\" in one source (Sample print: a street of lantern shops beside a canal. Catalogued against the 1908 survey sheet.) and \"Quay Road\" in another (Revised survey sheet, 1931.). Which is right, and why do they differ?"
     },
+    "furtherQuestions": [
+      {
+        "atObservation": 10,
+        "place": "m2/report-river-1930",
+        "text": "\"Grid D5\" reads \"Ash Creek, open channel\" in one source (Survey sheet, 1908.) and \"culvert\" in another (Engineer's report, 1930: Ash Creek diverted into a culvert; the bank road rebuilt as a quay and renamed.). Which is right, and why do they differ?"
+      }
+    ],
     "candidateSetAtTheThread": {
       "beforeTheAnswer": [
         "m2/board-placenames"
@@ -88,29 +101,29 @@
       ]
     },
     "trail": [
-      "m1/front",
-      "m1/sample-street",
-      "m1/sample-harbor",
       "m1/skill-colorize",
+      "m1/front",
       "m1/sample-harbor",
       "m1/artist-vale",
-      "m1/sample-ledger",
-      "m3/shelf-harbor",
-      "m3/recording-quay",
+      "m1/sample-street",
+      "m2/map-1908",
       "m2/map-1931",
+      "m2/board-placenames",
       "m2/thread-q1",
       "m2/report-river-1930",
       "m2/map-1908",
+      "m2/desk",
       "m2/board-placenames",
-      "m2/thread-lantern-row",
-      "m2/board-placenames"
+      "m2/thread-q2",
+      "m2/report-river-1930",
+      "m2/map-1931"
     ],
     "end": {
       "end": "ENDED_BY_CHOICE",
       "normal": true,
       "emptyReturn": false
     },
-    "reads": 19,
+    "reads": 17,
     "steps": [
       {
         "what": "wake opportunity",
@@ -137,7 +150,45 @@
           0.25,
           0.25
         ],
-        "draw": 0.026311,
+        "draw": 0.880768,
+        "chosen": "m1/skill-colorize"
+      },
+      {
+        "what": "observed",
+        "place": "m1/skill-colorize",
+        "firstVisit": true,
+        "summary": "Skill listing: colorize black-and-white photographs. Two public samples.",
+        "exits": [
+          "m1/artist-vale",
+          "m1/front",
+          "m1/sample-harbor",
+          "m1/sample-street",
+          "m1/skill-transcribe"
+        ],
+        "coverage": "complete",
+        "question": null,
+        "answerSeen": false
+      },
+      {
+        "what": "decided to take a local step"
+      },
+      {
+        "what": "chose among the visible places",
+        "candidates": [
+          "m1/artist-vale",
+          "m1/front",
+          "m1/sample-harbor",
+          "m1/sample-street",
+          "m1/skill-transcribe"
+        ],
+        "probabilities": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "draw": 0.200615,
         "chosen": "m1/front"
       },
       {
@@ -169,51 +220,13 @@
           "m1/skill-transcribe"
         ],
         "probabilities": [
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2
+          0.217778,
+          0.217778,
+          0.217778,
+          0.128889,
+          0.217778
         ],
-        "draw": 0.588268,
-        "chosen": "m1/sample-street"
-      },
-      {
-        "what": "observed",
-        "place": "m1/sample-street",
-        "firstVisit": true,
-        "summary": "Sample print: a street of lantern shops beside a canal. Catalogued against the 1908 survey sheet.",
-        "exits": [
-          "m1/artist-vale",
-          "m1/skill-colorize",
-          "m2/map-1908"
-        ],
-        "coverage": "complete",
-        "question": null,
-        "answerSeen": false
-      },
-      {
-        "what": "decided to enter elsewhere"
-      },
-      {
-        "what": "entered without a query",
-        "selection": "showcase",
-        "coverage": "complete",
-        "offered": 4
-      },
-      {
-        "what": "chose among the visible places",
-        "candidates": [
-          "m1/front",
-          "m1/sample-harbor",
-          "m1/skill-colorize"
-        ],
-        "probabilities": [
-          0.226667,
-          0.386667,
-          0.386667
-        ],
-        "draw": 0.496315,
+        "draw": 0.392291,
         "chosen": "m1/sample-harbor"
       },
       {
@@ -244,83 +257,11 @@
           "m1/skill-colorize"
         ],
         "probabilities": [
-          0.333333,
-          0.333333,
-          0.333333
-        ],
-        "draw": 0.926178,
-        "chosen": "m1/skill-colorize"
-      },
-      {
-        "what": "observed",
-        "place": "m1/skill-colorize",
-        "firstVisit": true,
-        "summary": "Skill listing: colorize black-and-white photographs. Two public samples.",
-        "exits": [
-          "m1/artist-vale",
-          "m1/front",
-          "m1/sample-harbor",
-          "m1/sample-street",
-          "m1/skill-transcribe"
-        ],
-        "coverage": "complete",
-        "question": null,
-        "answerSeen": false
-      },
-      {
-        "what": "decided to enter elsewhere"
-      },
-      {
-        "what": "entered without a query",
-        "selection": "showcase",
-        "coverage": "complete",
-        "offered": 4
-      },
-      {
-        "what": "chose among the visible places",
-        "candidates": [
-          "m1/front",
-          "m1/sample-harbor",
-          "m1/sample-street"
-        ],
-        "probabilities": [
-          0.333333,
-          0.333333,
-          0.333333
-        ],
-        "draw": 0.600537,
-        "chosen": "m1/sample-harbor"
-      },
-      {
-        "what": "observed",
-        "place": "m1/sample-harbor",
-        "firstVisit": false,
-        "summary": "Sample print: fishing boats at the east harbour. Photographer: I. Vale. No caption.",
-        "exits": [
-          "m1/album-harbor",
-          "m1/artist-vale",
-          "m1/skill-colorize"
-        ],
-        "coverage": "complete",
-        "question": null,
-        "answerSeen": false
-      },
-      {
-        "what": "decided to take a local step"
-      },
-      {
-        "what": "chose among the visible places",
-        "candidates": [
-          "m1/album-harbor",
-          "m1/artist-vale",
-          "m1/skill-colorize"
-        ],
-        "probabilities": [
           0.386667,
           0.386667,
           0.226667
         ],
-        "draw": 0.474481,
+        "draw": 0.398359,
         "chosen": "m1/artist-vale"
       },
       {
@@ -350,22 +291,23 @@
           "m1/sample-street"
         ],
         "probabilities": [
-          0.183333,
-          0.316667,
-          0.316667,
-          0.183333
+          0.164286,
+          0.278571,
+          0.278571,
+          0.278571
         ],
-        "draw": 0.305283,
-        "chosen": "m1/sample-ledger"
+        "draw": 0.850001,
+        "chosen": "m1/sample-street"
       },
       {
         "what": "observed",
-        "place": "m1/sample-ledger",
+        "place": "m1/sample-street",
         "firstVisit": true,
-        "summary": "Sample: one handwritten page of a harbour ledger.",
+        "summary": "Sample print: a street of lantern shops beside a canal. Catalogued against the 1908 survey sheet.",
         "exits": [
-          "m1/skill-transcribe",
-          "m3/shelf-harbor"
+          "m1/artist-vale",
+          "m1/skill-colorize",
+          "m2/map-1908"
         ],
         "coverage": "complete",
         "question": null,
@@ -377,25 +319,28 @@
       {
         "what": "chose among the visible places",
         "candidates": [
-          "m1/skill-transcribe",
-          "m3/shelf-harbor"
+          "m1/artist-vale",
+          "m1/skill-colorize",
+          "m2/map-1908"
         ],
         "probabilities": [
-          0.5,
-          0.5
+          0.266667,
+          0.266667,
+          0.466667
         ],
-        "draw": 0.665728,
-        "chosen": "m3/shelf-harbor"
+        "draw": 0.845213,
+        "chosen": "m2/map-1908"
       },
       {
         "what": "observed",
-        "place": "m3/shelf-harbor",
+        "place": "m2/map-1908",
         "firstVisit": true,
-        "summary": null,
+        "summary": "Survey sheet, 1908.",
         "exits": [
-          "m3/annex",
-          "m3/recording-bell",
-          "m3/recording-quay"
+          "m1/sample-street",
+          "m2/board-placenames",
+          "m2/desk",
+          "m2/map-1931"
         ],
         "coverage": "complete",
         "question": null,
@@ -407,45 +352,18 @@
       {
         "what": "chose among the visible places",
         "candidates": [
-          "m3/annex",
-          "m3/recording-bell",
-          "m3/recording-quay"
+          "m1/sample-street",
+          "m2/board-placenames",
+          "m2/desk",
+          "m2/map-1931"
         ],
         "probabilities": [
-          0.333333,
-          0.333333,
-          0.333333
+          0.164286,
+          0.278571,
+          0.278571,
+          0.278571
         ],
-        "draw": 0.970645,
-        "chosen": "m3/recording-quay"
-      },
-      {
-        "what": "observed",
-        "place": "m3/recording-quay",
-        "firstVisit": true,
-        "summary": "Field recording, 1934: winches and a night market on Quay Road.",
-        "exits": [
-          "m2/map-1931",
-          "m3/shelf-harbor"
-        ],
-        "coverage": "complete",
-        "question": "\"Grid D4\" reads \"Willow Bank Road\" in one source (Sample print: a street of lantern shops beside a canal. Catalogued against the 1908 survey sheet.) and \"Quay Road\" in another (Field recording, 1934: winches and a night market on Quay Road.). Which is right, and why do they differ?",
-        "answerSeen": false
-      },
-      {
-        "what": "decided to take a local step"
-      },
-      {
-        "what": "chose among the visible places",
-        "candidates": [
-          "m2/map-1931",
-          "m3/shelf-harbor"
-        ],
-        "probabilities": [
-          0.74,
-          0.26
-        ],
-        "draw": 0.523874,
+        "draw": 0.967224,
         "chosen": "m2/map-1931"
       },
       {
@@ -460,7 +378,7 @@
           "m3/recording-quay"
         ],
         "coverage": "complete",
-        "question": null,
+        "question": "\"Grid D4\" reads \"Willow Bank Road\" in one source (Sample print: a street of lantern shops beside a canal. Catalogued against the 1908 survey sheet.) and \"Quay Road\" in another (Revised survey sheet, 1931.). Which is right, and why do they differ?",
         "answerSeen": false
       },
       {
@@ -477,7 +395,41 @@
         "what": "posted",
         "at": "m2/board-placenames",
         "thread": "m2/thread-q1",
-        "text": "\"Grid D4\" reads \"Willow Bank Road\" in one source (Sample print: a street of lantern shops beside a canal. Catalogued against the 1908 survey sheet.) and \"Quay Road\" in another (Field recording, 1934: winches and a night market on Quay Road.). Which is right, and why do they differ?"
+        "text": "\"Grid D4\" reads \"Willow Bank Road\" in one source (Sample print: a street of lantern shops beside a canal. Catalogued against the 1908 survey sheet.) and \"Quay Road\" in another (Revised survey sheet, 1931.). Which is right, and why do they differ?"
+      },
+      {
+        "what": "decided to take a local step"
+      },
+      {
+        "what": "chose among the visible places",
+        "candidates": [
+          "m2/board-placenames",
+          "m2/desk",
+          "m2/map-1908",
+          "m3/recording-quay"
+        ],
+        "probabilities": [
+          0.316667,
+          0.183333,
+          0.183333,
+          0.316667
+        ],
+        "draw": 0.140971,
+        "chosen": "m2/board-placenames"
+      },
+      {
+        "what": "observed",
+        "place": "m2/board-placenames",
+        "firstVisit": true,
+        "summary": "Notice board: questions about names on the survey sheets. Visitors may ask whether they may post.",
+        "exits": [
+          "m2/desk",
+          "m2/thread-lantern-row",
+          "m2/thread-q1"
+        ],
+        "coverage": "complete",
+        "question": null,
+        "answerSeen": false
       },
       {
         "what": "decided to look at the thread it is waiting on"
@@ -508,13 +460,175 @@
           0.172727,
           0.827273
         ],
-        "draw": 0.221698,
+        "draw": 0.720075,
         "chosen": "m2/report-river-1930"
       },
       {
         "what": "observed",
         "place": "m2/report-river-1930",
         "firstVisit": true,
+        "summary": "Engineer's report, 1930: Ash Creek diverted into a culvert; the bank road rebuilt as a quay and renamed.",
+        "exits": [
+          "m2/map-1908",
+          "m2/map-1931"
+        ],
+        "coverage": "complete",
+        "question": "\"Grid D5\" reads \"Ash Creek, open channel\" in one source (Survey sheet, 1908.) and \"culvert\" in another (Engineer's report, 1930: Ash Creek diverted into a culvert; the bank road rebuilt as a quay and renamed.). Which is right, and why do they differ?",
+        "answerSeen": false
+      },
+      {
+        "what": "decided to take a local step"
+      },
+      {
+        "what": "chose among the visible places",
+        "candidates": [
+          "m2/map-1908",
+          "m2/map-1931"
+        ],
+        "probabilities": [
+          0.5,
+          0.5
+        ],
+        "draw": 0.153637,
+        "chosen": "m2/map-1908"
+      },
+      {
+        "what": "observed",
+        "place": "m2/map-1908",
+        "firstVisit": false,
+        "summary": "Survey sheet, 1908.",
+        "exits": [
+          "m1/sample-street",
+          "m2/board-placenames",
+          "m2/desk",
+          "m2/map-1931"
+        ],
+        "coverage": "complete",
+        "question": null,
+        "answerSeen": false
+      },
+      {
+        "what": "asked whether it may post",
+        "at": "m2/board-placenames",
+        "grants": [
+          "read",
+          "post"
+        ],
+        "ownAuthorization": true,
+        "eligible": true
+      },
+      {
+        "what": "posted",
+        "at": "m2/board-placenames",
+        "thread": "m2/thread-q2",
+        "text": "\"Grid D5\" reads \"Ash Creek, open channel\" in one source (Survey sheet, 1908.) and \"culvert\" in another (Engineer's report, 1930: Ash Creek diverted into a culvert; the bank road rebuilt as a quay and renamed.). Which is right, and why do they differ?"
+      },
+      {
+        "what": "decided to take a local step"
+      },
+      {
+        "what": "chose among the visible places",
+        "candidates": [
+          "m1/sample-street",
+          "m2/board-placenames",
+          "m2/desk",
+          "m2/map-1931"
+        ],
+        "probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "draw": 0.616287,
+        "chosen": "m2/desk"
+      },
+      {
+        "what": "observed",
+        "place": "m2/desk",
+        "firstVisit": true,
+        "summary": null,
+        "exits": [
+          "m2/board-placenames",
+          "m2/map-1908",
+          "m2/map-1931",
+          "m2/reading-room"
+        ],
+        "coverage": "complete",
+        "question": null,
+        "answerSeen": false
+      },
+      {
+        "what": "decided to take a local step"
+      },
+      {
+        "what": "chose among the visible places",
+        "candidates": [
+          "m2/board-placenames",
+          "m2/map-1908",
+          "m2/map-1931",
+          "m2/reading-room"
+        ],
+        "probabilities": [
+          0.21,
+          0.21,
+          0.21,
+          0.37
+        ],
+        "draw": 0.105403,
+        "chosen": "m2/board-placenames"
+      },
+      {
+        "what": "observed",
+        "place": "m2/board-placenames",
+        "firstVisit": false,
+        "summary": "Notice board: questions about names on the survey sheets. Visitors may ask whether they may post.",
+        "exits": [
+          "m2/desk",
+          "m2/thread-lantern-row",
+          "m2/thread-q1",
+          "m2/thread-q2"
+        ],
+        "coverage": "complete",
+        "question": null,
+        "answerSeen": false
+      },
+      {
+        "what": "decided to look at the thread it is waiting on"
+      },
+      {
+        "what": "observed",
+        "place": "m2/thread-q2",
+        "firstVisit": true,
+        "summary": "Thread: \"Grid D5\" reads \"Ash Creek, open channel\" in one source (Survey sheet, 1908.) and \"culv... One reply.",
+        "exits": [
+          "m2/board-placenames",
+          "m2/report-river-1930"
+        ],
+        "coverage": "complete",
+        "question": null,
+        "answerSeen": true
+      },
+      {
+        "what": "decided to take a local step"
+      },
+      {
+        "what": "chose among the visible places",
+        "candidates": [
+          "m2/board-placenames",
+          "m2/report-river-1930"
+        ],
+        "probabilities": [
+          0.233333,
+          0.766667
+        ],
+        "draw": 0.793757,
+        "chosen": "m2/report-river-1930"
+      },
+      {
+        "what": "observed",
+        "place": "m2/report-river-1930",
+        "firstVisit": false,
         "summary": "Engineer's report, 1930: Ash Creek diverted into a culvert; the bank road rebuilt as a quay and renamed.",
         "exits": [
           "m2/map-1908",
@@ -534,103 +648,22 @@
           "m2/map-1931"
         ],
         "probabilities": [
-          0.633333,
-          0.366667
+          0.5,
+          0.5
         ],
-        "draw": 0.31639,
-        "chosen": "m2/map-1908"
+        "draw": 0.817031,
+        "chosen": "m2/map-1931"
       },
       {
         "what": "observed",
-        "place": "m2/map-1908",
-        "firstVisit": true,
-        "summary": "Survey sheet, 1908.",
-        "exits": [
-          "m1/sample-street",
-          "m2/board-placenames",
-          "m2/desk",
-          "m2/map-1931"
-        ],
-        "coverage": "complete",
-        "question": null,
-        "answerSeen": false
-      },
-      {
-        "what": "decided to take a local step"
-      },
-      {
-        "what": "chose among the visible places",
-        "candidates": [
-          "m1/sample-street",
-          "m2/board-placenames",
-          "m2/desk",
-          "m2/map-1931"
-        ],
-        "probabilities": [
-          0.21,
-          0.37,
-          0.21,
-          0.21
-        ],
-        "draw": 0.218229,
-        "chosen": "m2/board-placenames"
-      },
-      {
-        "what": "observed",
-        "place": "m2/board-placenames",
-        "firstVisit": true,
-        "summary": "Notice board: questions about names on the survey sheets. Visitors may ask whether they may post.",
-        "exits": [
-          "m2/desk",
-          "m2/thread-lantern-row",
-          "m2/thread-q1"
-        ],
-        "coverage": "complete",
-        "question": null,
-        "answerSeen": false
-      },
-      {
-        "what": "decided to take a local step"
-      },
-      {
-        "what": "chose among the visible places",
-        "candidates": [
-          "m2/desk",
-          "m2/thread-lantern-row",
-          "m2/thread-q1"
-        ],
-        "probabilities": [
-          0.386667,
-          0.386667,
-          0.226667
-        ],
-        "draw": 0.566793,
-        "chosen": "m2/thread-lantern-row"
-      },
-      {
-        "what": "observed",
-        "place": "m2/thread-lantern-row",
-        "firstVisit": true,
-        "summary": "Thread: Lantern Row or Lantern Road? Settled: Row on every sheet.",
-        "exits": [
-          "m2/board-placenames"
-        ],
-        "coverage": "complete",
-        "question": null,
-        "answerSeen": false
-      },
-      {
-        "what": "decided to go back"
-      },
-      {
-        "what": "observed",
-        "place": "m2/board-placenames",
+        "place": "m2/map-1931",
         "firstVisit": false,
-        "summary": "Notice board: questions about names on the survey sheets. Visitors may ask whether they may post.",
+        "summary": "Revised survey sheet, 1931.",
         "exits": [
+          "m2/board-placenames",
           "m2/desk",
-          "m2/thread-lantern-row",
-          "m2/thread-q1"
+          "m2/map-1908",
+          "m3/recording-quay"
         ],
         "coverage": "complete",
         "question": null,
